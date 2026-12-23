@@ -1,0 +1,8 @@
+{
+  "name": "Ayurly NeoSlim",
+  "description": "Ayurly NeoSlim Powder - 100% Ayurvedic natural weight management landing page with Cash on Delivery ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
