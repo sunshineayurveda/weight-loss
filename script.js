@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
         stage.classList.add('is-playing');
         video.controls = true;
         video.play().catch(() => {
-          // Ignore autoplay/playback rejections
+          stopActiveVideo();
         });
         syncToggleUi();
       });
@@ -145,6 +145,11 @@ document.addEventListener('DOMContentLoaded', () => {
       video.addEventListener('ended', () => {
         if (activeVideoCard === stage) {
           stopActiveVideo();
+          try {
+            video.currentTime = 0.1;
+          } catch {
+            // Ignore seek errors
+          }
         }
       });
     });
