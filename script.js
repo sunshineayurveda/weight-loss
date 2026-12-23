@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sunshine Ayushuddhi Capsule - Pure Vanilla JavaScript
+   Sunshine Ayushuddhi Detox Powder - Pure Vanilla JavaScript
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
       box.className = 'img-fallback-box';
       box.setAttribute('role', 'img');
       box.setAttribute('aria-label', img.getAttribute('alt') || 'Product Image');
-      box.textContent = img.getAttribute('data-fallback') || img.getAttribute('alt') || 'Ayushuddhi Capsule';
+      box.textContent = img.getAttribute('data-fallback') || img.getAttribute('alt') || 'Ayushuddhi Detox Powder';
       img.replaceWith(box);
     });
   });
@@ -83,6 +83,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const stopActiveVideo = () => {
       if (!activeVideoCard) return;
       activeVideoCard.classList.remove('is-playing');
+      const realVideo = activeVideoCard.querySelector('video.media-card-video');
+      if (realVideo) {
+        realVideo.pause();
+        realVideo.controls = false;
+      }
       const btn = activeVideoCard.querySelector('.media-play-overlay');
       if (btn) {
         const playSvg = btn.querySelector('[data-v-play]');
@@ -98,7 +103,53 @@ document.addEventListener('DOMContentLoaded', () => {
       syncToggleUi();
     };
 
-    // Wire video play buttons inside both original & duplicated cards
+    const formatDuration = (secs) => {
+      if (!Number.isFinite(secs) || secs <= 0) return 'Video';
+      const mins = Math.floor(secs / 60);
+      const rem = Math.floor(secs % 60);
+      return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
+    };
+
+    // Wire real HTML5 MP4 video cards inside both original & duplicated cards
+    track.querySelectorAll('.media-card-stage[data-type="real-video"]').forEach((stage) => {
+      const video = stage.querySelector('video.media-card-video');
+      const playBtn = stage.querySelector('.media-play-overlay');
+      const durBadge = stage.querySelector('[data-video-duration]');
+      if (!video || !playBtn) return;
+
+      video.addEventListener('loadedmetadata', () => {
+        if (durBadge) durBadge.textContent = formatDuration(video.duration);
+      });
+
+      playBtn.addEventListener('click', () => {
+        stopActiveVideo();
+        activeVideoCard = stage;
+        stage.classList.add('is-playing');
+        video.controls = true;
+        video.play().catch(() => {
+          // Ignore autoplay/playback rejections
+        });
+        syncToggleUi();
+      });
+
+      video.addEventListener('play', () => {
+        if (activeVideoCard && activeVideoCard !== stage) {
+          stopActiveVideo();
+        }
+        activeVideoCard = stage;
+        stage.classList.add('is-playing');
+        video.controls = true;
+        syncToggleUi();
+      });
+
+      video.addEventListener('ended', () => {
+        if (activeVideoCard === stage) {
+          stopActiveVideo();
+        }
+      });
+    });
+
+    // Wire simulated video play buttons inside both original & duplicated cards
     track.querySelectorAll('.media-card-stage[data-type="video"]').forEach((stage) => {
       const playBtn = stage.querySelector('.media-play-overlay');
       const fill = stage.querySelector('.media-progress-fill');
@@ -192,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
       duration: '30 દિવસ',
       personName: 'હેતલબેન પટેલ',
       city: 'સુરત, ગુજરાત',
-      quote: '"સવારે-સાંજે જમવાના અડધા કલાક પહેલાં 2 કેપ્સ્યુલ લેવાથી પહેલા જ મહિને શરીર હળવું લાગ્યું."',
+      quote: '"સવારે અને રાત્રે નવશેકા ગરમ પાણી સાથે 1 ચમચી Detox Powder લેવાથી પહેલા જ મહિને શરીર હળવું લાગ્યું."',
     },
     {
       headline: '45 દિવસમાં કમર 36 થી 32 ઇંચ',

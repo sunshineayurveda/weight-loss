@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sunshine Ayushuddhi Capsule - Pure CSS3 Stylesheet
+   Sunshine Ayushuddhi Detox Powder - Pure CSS3 Stylesheet
    Theme: Forest Green (#134e2a), Sunshine Gold (#eab308), Botanical Cream (#f6faf6)
    Font: Baloo 2 + Noto Sans Gujarati
    ========================================================================== */
@@ -205,7 +205,7 @@ textarea {
 
 .hero-mobile-img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
 }
 
@@ -501,11 +501,42 @@ textarea {
   overflow: hidden;
 }
 
+.media-card-stage--studio {
+  background: radial-gradient(circle at center, #ffffff 55%, #e8f3ea 100%);
+}
+
 .media-card-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 4s ease-out;
+}
+
+.media-card-img--contain {
+  object-fit: contain;
+  padding: 10px;
+}
+
+.media-card-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #000000;
+}
+
+.media-slider-block--reels .media-card {
+  width: 220px;
+}
+
+.media-slider-block--reels .media-card-stage {
+  aspect-ratio: 9 / 16;
+  background: #0a2917;
+}
+
+.media-card-stage[data-type="real-video"].is-playing .media-play-overlay,
+.media-card-stage[data-type="real-video"].is-playing .media-card-top {
+  display: none;
 }
 
 .media-card-stage.is-playing .media-card-img {
@@ -864,8 +895,8 @@ textarea {
   aspect-ratio: 1 / 1;
   margin: 0 auto;
   border-radius: 24px;
-  background: var(--brand-cream);
-  padding: 12px;
+  background: radial-gradient(circle at center, #ffffff 55%, #e8f3ea 100%);
+  padding: 14px;
   border: 1px solid rgba(234, 179, 8, 0.45);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
   animation: prod-float 3.5s ease-in-out infinite;
@@ -874,7 +905,7 @@ textarea {
 .product-img-frame img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 16px;
 }
 
@@ -1317,7 +1348,7 @@ textarea {
 .order-prod-box {
   max-width: 220px;
   margin: 0 auto 22px;
-  padding: 12px;
+  padding: 14px;
   border-radius: 16px;
   background: #ffffff;
   border: 1px solid var(--brand-border);
@@ -1327,7 +1358,7 @@ textarea {
 .order-prod-box img {
   width: 100%;
   aspect-ratio: 1 / 1;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 12px;
 }
 
@@ -1369,7 +1400,7 @@ textarea {
   width: 66px;
   height: 66px;
   border-radius: 12px;
-  background: var(--brand-cream);
+  background: #ffffff;
   border: 1px solid var(--brand-border);
   padding: 4px;
   flex-shrink: 0;
@@ -1378,7 +1409,7 @@ textarea {
 .offer-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 8px;
 }
 
@@ -1928,6 +1959,10 @@ textarea.form-input {
     width: 275px;
   }
 
+  .media-slider-block--reels .media-card {
+    width: 245px;
+  }
+
   .dosage-head {
     flex-direction: row;
     align-items: center;
@@ -2045,12 +2080,18 @@ textarea.form-input {
 
   .hero-desktop-media {
     position: relative;
+    background: radial-gradient(circle at center, #ffffff 55%, #e8f3ea 100%);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .hero-desktop-media img {
     width: 100%;
+    max-height: 440px;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .symptoms-grid {
