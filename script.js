@@ -237,6 +237,68 @@ document.addEventListener('DOMContentLoaded', () => {
     syncToggleUi();
   });
 
+  // 3B. Auto-Scroll Customer Reviews Slider (8 items duplicated for seamless loop)
+  document.querySelectorAll('[data-reviews-slider]').forEach((sliderRoot) => {
+    const track = sliderRoot.querySelector('[data-reviews-track]');
+    const prevBtn = sliderRoot.querySelector('[data-reviews-prev]');
+    const nextBtn = sliderRoot.querySelector('[data-reviews-next]');
+
+    if (!track) return;
+
+    const originalHTML = track.innerHTML;
+    track.innerHTML = originalHTML + originalHTML;
+
+    let isHoveredOrTouched = false;
+    let lastTime = performance.now();
+
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const stepReviewsScroll = (now) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (!prefersReduced && !isHoveredOrTouched) {
+        track.scrollLeft += 38 * dt;
+        const halfWidth = track.scrollWidth / 2;
+        if (halfWidth > 0 && track.scrollLeft >= halfWidth) {
+          track.scrollLeft -= halfWidth;
+        }
+      }
+      requestAnimationFrame(stepReviewsScroll);
+    };
+
+    requestAnimationFrame(stepReviewsScroll);
+
+    sliderRoot.addEventListener('mouseenter', () => {
+      isHoveredOrTouched = true;
+    });
+    sliderRoot.addEventListener('mouseleave', () => {
+      isHoveredOrTouched = false;
+    });
+    sliderRoot.addEventListener('touchstart', () => {
+      isHoveredOrTouched = true;
+    }, { passive: true });
+    sliderRoot.addEventListener('touchend', () => {
+      isHoveredOrTouched = false;
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (track.scrollLeft <= 10) {
+          track.scrollLeft = track.scrollWidth / 2;
+        }
+        track.scrollBy({ left: -322, behavior: 'smooth' });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        track.scrollBy({ left: 322, behavior: 'smooth' });
+      });
+    }
+  });
+
   // 4. Real Results Transformation Slider (6 Slides)
   const RESULT_SLIDES = [
     {
