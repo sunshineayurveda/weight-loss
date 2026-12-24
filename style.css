@@ -169,26 +169,92 @@ textarea {
   color: rgba(255, 255, 255, 0.82);
 }
 
-/* ===== ① TOP URGENCY BAR ===== */
+/* ===== ① TOP URGENCY TICKER ===== */
+@keyframes top-bar-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 .top-bar {
   background: var(--brand-dark);
   color: #ffffff;
-  text-align: center;
-  padding: 7px 12px;
+  overflow: hidden;
+  padding: 8px 0;
   font-size: 0.84rem;
   font-weight: 700;
-  border-bottom: 1px solid rgba(234, 179, 8, 0.3);
+  border-bottom: 1px solid rgba(234, 179, 8, 0.35);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000000 24px, #000000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000000 24px, #000000 calc(100% - 24px), transparent);
+}
+
+.top-bar-marquee {
+  display: flex;
+  width: max-content;
+  animation: top-bar-scroll 26s linear infinite;
+  will-change: transform;
+}
+
+.top-bar:hover .top-bar-marquee {
+  animation-play-state: paused;
+}
+
+.top-bar-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 56px;
+  padding-right: 56px;
+}
+
+.top-bar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .top-bar-badge {
   display: inline-block;
   background: var(--brand-gold);
   color: var(--brand-darker);
-  padding: 1px 8px;
-  border-radius: 999px;
+  padding: 2px 9px;
+  border-radius: 6px;
   font-weight: 800;
-  margin: 0 3px;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+}
+
+.top-bar-badge--offer {
+  background: #fde047;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.38);
+}
+
+@media (min-width: 768px) {
+  .top-bar-group {
+    gap: 80px;
+    padding-right: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-bar-marquee {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+  }
+  .top-bar-group[aria-hidden="true"] {
+    display: none;
+  }
+  .top-bar-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 28px;
+    padding: 0 12px;
+  }
 }
 
 /* ===== ② HERO SECTION ===== */
@@ -778,6 +844,74 @@ textarea {
   background: var(--brand-cream);
   padding: 26px 14px;
   text-align: center;
+}
+
+.timeline-toggle-btn {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  width: 100%;
+  max-width: 560px;
+  margin: 4px auto 0;
+  padding: 13px 20px;
+  border-radius: 14px;
+  border: 2px solid var(--brand-gold);
+  background: linear-gradient(135deg, var(--brand-dark), var(--brand-accent));
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(19, 78, 42, 0.22);
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.timeline-toggle-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(19, 78, 42, 0.3);
+}
+
+.timeline-toggle-btn:active {
+  transform: scale(0.98);
+}
+
+.timeline-toggle-label {
+  line-height: 1.35;
+}
+
+.timeline-toggle-action {
+  background: var(--brand-gold);
+  color: var(--brand-darker);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@keyframes timeline-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.timeline-collapsible {
+  margin-top: 18px;
+}
+
+.timeline-collapsible[hidden] {
+  display: none;
+}
+
+.timeline-collapsible:not([hidden]) {
+  animation: timeline-reveal 0.26s ease-out;
 }
 
 .timeline-wrapper {
@@ -2164,18 +2298,30 @@ textarea.form-input {
 
   .hero-desktop-media {
     position: relative;
-    background: radial-gradient(circle at center, #ffffff 55%, #e8f3ea 100%);
-    padding: 16px;
+    background: #ecffe9;
+    padding: 0;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
+  .hero-desktop-media::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 44px;
+    background: linear-gradient(to right, rgba(19, 78, 42, 0.22), transparent);
+    pointer-events: none;
+    z-index: 1;
+  }
+
   .hero-desktop-media img {
     width: 100%;
-    max-height: 310px;
+    max-height: 360px;
     height: 100%;
     object-fit: contain;
+    display: block;
   }
 
   .symptoms-grid {

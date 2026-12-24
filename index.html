@@ -25,11 +25,22 @@
   </head>
   <body>
     <main>
-      <!-- ① TOP URGENCY ANNOUNCEMENT BAR -->
-      <div class="top-bar">
-        <span>🔥 સીમિત સમય ઓફર! </span>
-        <span class="top-bar-badge">Cash on Delivery</span>
-        <span> — કોઈ Advance નહીં! ⚡</span>
+      <!-- ① TOP URGENCY ANNOUNCEMENT TICKER -->
+      <div class="top-bar" aria-label="Announcements">
+        <div class="top-bar-marquee">
+          <div class="top-bar-group">
+            <span class="top-bar-item">🚚 <strong class="top-bar-badge">All India Delivery</strong> Available</span>
+            <span class="top-bar-item">🔥 <strong class="top-bar-badge top-bar-badge--offer">Up to 35% OFF</strong> Discount Offer</span>
+            <span class="top-bar-item">🚚 <strong class="top-bar-badge">All India Delivery</strong> Available</span>
+            <span class="top-bar-item">🔥 <strong class="top-bar-badge top-bar-badge--offer">Up to 35% OFF</strong> Discount Offer</span>
+          </div>
+          <div class="top-bar-group" aria-hidden="true">
+            <span class="top-bar-item">🚚 <strong class="top-bar-badge">All India Delivery</strong> Available</span>
+            <span class="top-bar-item">🔥 <strong class="top-bar-badge top-bar-badge--offer">Up to 35% OFF</strong> Discount Offer</span>
+            <span class="top-bar-item">🚚 <strong class="top-bar-badge">All India Delivery</strong> Available</span>
+            <span class="top-bar-item">🔥 <strong class="top-bar-badge top-bar-badge--offer">Up to 35% OFF</strong> Discount Offer</span>
+          </div>
+        </div>
       </div>
 
       <!-- ② HERO SECTION -->
@@ -81,28 +92,11 @@
           </div>
           <div class="hero-desktop-media">
             <img
-              src="./assets/aistudio/WhatsApp_Image_2026-12-23_at_4.08.21_PM_a9852daa.jpeg"
-              alt="Sunshine Ayushuddhi Detox Powder 200 g"
+              src="./assets/aistudio/WhatsApp_Image_2026-12-23_at_3.51.56_PM_400fee7f.jpeg"
+              alt="Ayushuddhi Detox Powder - Improves Digestion, Liver Support, Detoxification, Better Skin, Weight Management, Increases Energy, Blood Purification, Boosts Metabolism"
               data-fallback="Sunshine Ayushuddhi Detox Powder"
               referrerpolicy="no-referrer"
             />
-          </div>
-        </div>
-      </section>
-
-      <!-- ③ PAIN STORY SECTION -->
-      <section class="pain-section">
-        <div class="container-narrow">
-          <div class="pain-quote-mark" aria-hidden="true">"</div>
-          <div class="pain-lines">
-            <p>"હું કલાકો સુધી ભૂખી રહું છું — તોય વજન ઘટતું નથી."</p>
-            <p>બધા કહે છે કે <span class="pain-underline">'વધારે ખાય છે'...</span></p>
-            <p>પરંતુ હું જાણું છું — હું વધારે નથી ખાતી.</p>
-            <p>મારું બોડી મેટાબોલિઝમ <strong>ખૂબ જ સ્લો કામ કરે છે.</strong></p>
-          </div>
-          <div class="pain-callout">
-            ગુજરાતમાં <span class="tabular-nums">દર 10 માંથી 6 વ્યક્તિ</span><br />
-            જિદ્દી ચરબી અને મોટાપાથી ઝઝૂમી રહ્યા છે
           </div>
         </div>
       </section>
@@ -590,13 +584,18 @@
       <!-- ⑥ TIMELINE "HOW IT WORKS" SECTION -->
       <section class="timeline-section">
         <div class="container-medium">
-          <div class="sec-head">
-            <p class="sec-kicker">🔬 કઈ રીતે કામ કરે છે?</p>
-            <h2 class="sec-title">Ayushuddhi Detox Powder શરીરને <em>અંદરથી શુદ્ધ અને ફિટ કરે છે</em></h2>
-            <p class="sec-sub">Reset your body, naturally™ — Chemical Free હર્બલ ડિટોક્સ ફોર્મ્યુલા સ્ટેપ-બાય-સ્ટેપ વજન અને પાચન કંટ્રોલ કરે છે</p>
-          </div>
+          <button
+            type="button"
+            id="timelineToggleBtn"
+            class="timeline-toggle-btn"
+            aria-expanded="false"
+            aria-controls="timelineStepsPanel"
+          >
+            <span class="timeline-toggle-label">🔍 જાણો Ayushuddhi Detox Powder વજન કેવી રીતે ઘટાડે છે?</span>
+            <span class="timeline-toggle-action" data-toggle-badge>4 સ્ટેપ જુઓ</span>
+          </button>
 
-          <div class="timeline-wrapper">
+          <div id="timelineStepsPanel" class="timeline-wrapper timeline-collapsible" hidden>
             <div class="timeline-line" aria-hidden="true"></div>
             <div class="timeline-grid">
               <div class="timeline-item">
@@ -1020,19 +1019,6 @@
             <p class="sec-kicker">💬 ગ્રાહકોના રિવ્યૂ</p>
             <h2 class="sec-title">સફળ વેટ લોસની <span>સાચી વાર્તાઓ</span></h2>
             <p class="sec-sub">જેમણે Sunshine Ayushuddhi Detox Powder ની મદદથી મેળવ્યું મનગમતું ફિટ અને સ્વસ્થ શરીર</p>
-          </div>
-
-          <div class="reviews-slider-controls">
-            <button type="button" class="media-ctrl-btn media-ctrl-icon-btn" data-reviews-prev aria-label="પાછળ ખસેડો">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-            <button type="button" class="media-ctrl-btn media-ctrl-icon-btn" data-reviews-next aria-label="આગળ ખસેડો">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
           </div>
 
           <div class="reviews-grid" data-reviews-track>
