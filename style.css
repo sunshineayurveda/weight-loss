@@ -1035,6 +1035,7 @@ textarea {
   background: var(--brand-dark);
   color: #ffffff;
   padding: 26px 14px;
+  margin-top: 20px;
   text-align: center;
 }
 
