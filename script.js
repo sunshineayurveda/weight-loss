@@ -3,6 +3,55 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Branded Fast Preloader (waits for active hero image, max 1.2s failsafe)
+  const preloader = document.getElementById('pagePreloader');
+  const preloaderBar = document.getElementById('preloaderBar');
+  if (preloader) {
+    let preloaderDone = false;
+    const startedAt = performance.now();
+
+    const setProgress = (pct) => {
+      if (preloaderBar) preloaderBar.style.width = `${pct}%`;
+    };
+
+    const hidePreloader = () => {
+      if (preloaderDone) return;
+      preloaderDone = true;
+      setProgress(100);
+      const elapsed = performance.now() - startedAt;
+      const delay = Math.max(0, 260 - elapsed);
+      window.setTimeout(() => {
+        preloader.classList.add('is-hidden');
+        document.body.classList.remove('is-preloading');
+        window.setTimeout(() => {
+          preloader.style.display = 'none';
+        }, 420);
+      }, delay);
+    };
+
+    setProgress(45);
+    const isDesktop = window.matchMedia && window.matchMedia('(min-width: 768px)').matches;
+    const criticalImg = document.querySelector(
+      isDesktop ? '.hero-desktop-media img' : '.hero-mobile-img'
+    );
+
+    if (criticalImg) {
+      if (criticalImg.complete) {
+        setProgress(90);
+        hidePreloader();
+      } else {
+        setProgress(65);
+        criticalImg.addEventListener('load', hidePreloader, { once: true });
+        criticalImg.addEventListener('error', hidePreloader, { once: true });
+      }
+    } else {
+      hidePreloader();
+    }
+
+    // Hard failsafe so users are never stuck waiting on slow networks
+    window.setTimeout(hidePreloader, 1200);
+  }
+
   const ORDER_STORAGE_KEY = 'sunshine_ayushuddhi_last_order';
   const OFFER_PRICE = 999;
 
