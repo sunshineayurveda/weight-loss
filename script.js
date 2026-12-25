@@ -105,6 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!track) return;
 
     const noClone = sliderRoot.hasAttribute('data-no-clone');
+    const loopReset = sliderRoot.hasAttribute('data-loop-reset');
 
     // Duplicate the cards once for seamless infinite scroll (unless disabled)
     if (!noClone) {
@@ -235,17 +236,46 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    if (!noClone) {
+    if (!noClone || loopReset) {
+      let scrollAcc = track.scrollLeft;
       const stepAutoScroll = (now) => {
         const dt = Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
 
         if (!prefersReduced && !isHoveredOrTouched && !isManuallyPaused && activeVideoCard === null) {
-          track.scrollLeft += 42 * dt;
-          const halfWidth = track.scrollWidth / 2;
-          if (halfWidth > 0 && track.scrollLeft >= halfWidth) {
-            track.scrollLeft -= halfWidth;
+          if (Math.abs(track.scrollLeft - Math.round(scrollAcc)) > 3) {
+            scrollAcc = track.scrollLeft;
           }
+          scrollAcc += 42 * dt;
+          if (loopReset) {
+            let safety = 0;
+            while (safety < 12) {
+              const firstCard = track.firstElementChild;
+              const secondCard = firstCard ? firstCard.nextElementSibling : null;
+              if (!firstCard || !secondCard) break;
+              const stepWidth =
+                secondCard.getBoundingClientRect().left - firstCard.getBoundingClientRect().left;
+              if (
+                stepWidth <= 0 ||
+                scrollAcc < stepWidth ||
+                track.scrollWidth - stepWidth < track.clientWidth
+              ) {
+                break;
+              }
+              track.appendChild(firstCard);
+              scrollAcc -= stepWidth;
+              safety += 1;
+            }
+            track.scrollLeft = scrollAcc;
+          } else {
+            const halfWidth = track.scrollWidth / 2;
+            if (halfWidth > 0 && scrollAcc >= halfWidth) {
+              scrollAcc -= halfWidth;
+            }
+            track.scrollLeft = scrollAcc;
+          }
+        } else {
+          scrollAcc = track.scrollLeft;
         }
         rafId = requestAnimationFrame(stepAutoScroll);
       };
@@ -277,7 +307,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
         if (track.scrollLeft <= 10) {
-          track.scrollLeft = track.scrollWidth / 2;
+          if (loopReset) {
+            track.scrollLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+          } else if (!noClone) {
+            track.scrollLeft = track.scrollWidth / 2;
+          }
         }
         track.scrollBy({ left: -290, behavior: 'smooth' });
       });
@@ -285,7 +319,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        track.scrollBy({ left: 290, behavior: 'smooth' });
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (loopReset && maxScroll > 0 && track.scrollLeft >= maxScroll - 10) {
+          track.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          track.scrollBy({ left: 290, behavior: 'smooth' });
+        }
       });
     }
 
