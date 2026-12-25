@@ -104,9 +104,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!track) return;
 
-    // Duplicate the 5 cards once for seamless infinite scroll
-    const originalHTML = track.innerHTML;
-    track.innerHTML = originalHTML + originalHTML;
+    const noClone = sliderRoot.hasAttribute('data-no-clone');
+
+    // Duplicate the cards once for seamless infinite scroll (unless disabled)
+    if (!noClone) {
+      const originalHTML = track.innerHTML;
+      track.innerHTML = originalHTML + originalHTML;
+    }
 
     let isHoveredOrTouched = false;
     let isManuallyPaused = false;
@@ -231,21 +235,23 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    const stepAutoScroll = (now) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
+    if (!noClone) {
+      const stepAutoScroll = (now) => {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
 
-      if (!prefersReduced && !isHoveredOrTouched && !isManuallyPaused && activeVideoCard === null) {
-        track.scrollLeft += 42 * dt;
-        const halfWidth = track.scrollWidth / 2;
-        if (halfWidth > 0 && track.scrollLeft >= halfWidth) {
-          track.scrollLeft -= halfWidth;
+        if (!prefersReduced && !isHoveredOrTouched && !isManuallyPaused && activeVideoCard === null) {
+          track.scrollLeft += 42 * dt;
+          const halfWidth = track.scrollWidth / 2;
+          if (halfWidth > 0 && track.scrollLeft >= halfWidth) {
+            track.scrollLeft -= halfWidth;
+          }
         }
-      }
-      rafId = requestAnimationFrame(stepAutoScroll);
-    };
+        rafId = requestAnimationFrame(stepAutoScroll);
+      };
 
-    rafId = requestAnimationFrame(stepAutoScroll);
+      rafId = requestAnimationFrame(stepAutoScroll);
+    }
 
     sliderRoot.addEventListener('mouseenter', () => {
       isHoveredOrTouched = true;

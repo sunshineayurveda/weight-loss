@@ -612,6 +612,14 @@ textarea {
   width: 175px;
 }
 
+.media-slider-block--reels-sm .media-card {
+  width: 142px;
+}
+
+.media-slider-block--reels-sm .media-track {
+  justify-content: safe center;
+}
+
 .media-slider-block--reels .media-card-stage {
   aspect-ratio: 9 / 16;
   background: #0a2917;
@@ -2169,6 +2177,10 @@ textarea.form-input {
 
   .media-slider-block--reels .media-card {
     width: 190px;
+  }
+
+  .media-slider-block--reels-sm .media-card {
+    width: 158px;
   }
 
   .cert-grid {
