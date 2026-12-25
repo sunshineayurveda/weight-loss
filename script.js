@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const ORDER_STORAGE_KEY = 'sunshine_ayushuddhi_last_order';
-  const OFFER_PRICE = 999;
+  const OFFER_PRICE = 1499;
 
   // 1. Safe Image Fallbacks
   document.querySelectorAll('img[data-fallback]').forEach((img) => {
