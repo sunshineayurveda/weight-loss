@@ -1876,7 +1876,7 @@ textarea.form-input {
   text-align: left;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 
 .review-head {
@@ -1937,7 +1937,7 @@ textarea.form-input {
   font-style: italic;
   color: var(--brand-text);
   line-height: 1.5;
-  margin-bottom: 8px;
+  margin-bottom: 0;
 }
 
 .review-verified {
