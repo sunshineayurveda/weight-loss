@@ -1545,20 +1545,22 @@ textarea {
 }
 
 .order-prod-box {
-  max-width: 140px;
+  max-width: 215px;
+  width: 100%;
   margin: 0 auto 14px;
-  padding: 8px;
-  border-radius: 12px;
+  padding: 6px;
+  border-radius: 14px;
   background: #ffffff;
   border: 1px solid var(--brand-border);
   box-shadow: 0 2px 8px rgba(19, 78, 42, 0.06);
 }
 
 .order-prod-box img {
+  display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 
 .offer-label {
@@ -2276,7 +2278,8 @@ textarea.form-input {
   .order-prod-box {
     grid-column: 1;
     grid-row: 2;
-    max-width: 170px;
+    max-width: 220px;
+    width: 100%;
     margin: 0 auto;
   }
 
