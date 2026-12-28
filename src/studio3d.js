@@ -402,24 +402,20 @@ function buildJarModel(maxAnisotropy) {
     new THREE.Vector2(0.66, 1.89),
     new THREE.Vector2(0.64, 1.98), // neck collar
   ];
-  const bodyGeo = new THREE.LatheGeometry(profile, 64);
+  const bodyGeo = new THREE.LatheGeometry(profile, 40);
   const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
-  bodyMesh.castShadow = true;
-  bodyMesh.receiveShadow = true;
   jarGroup.add(bodyMesh);
 
   // 2. Wrap-around high-res product label (offset slightly so zero Z-fighting)
-  const labelGeo = new THREE.CylinderGeometry(0.791, 0.791, 1.24, 64, 1, true);
+  const labelGeo = new THREE.CylinderGeometry(0.791, 0.791, 1.24, 44, 1, true);
   // Rotate so front of label faces +Z toward camera initially
   labelGeo.rotateY(Math.PI);
   const labelMesh = new THREE.Mesh(labelGeo, labelMat);
   labelMesh.position.y = 0.94;
-  labelMesh.castShadow = false;
-  labelMesh.receiveShadow = true;
   jarGroup.add(labelMesh);
 
   // 3. Lower subtle recessed green base accent ring
-  const baseRingGeo = new THREE.TorusGeometry(0.772, 0.012, 12, 64);
+  const baseRingGeo = new THREE.TorusGeometry(0.772, 0.012, 10, 44);
   baseRingGeo.rotateX(Math.PI / 2);
   const baseRingMat = new THREE.MeshStandardMaterial({
     color: 0x134e2a,
@@ -431,37 +427,34 @@ function buildJarModel(maxAnisotropy) {
   jarGroup.add(baseRing);
 
   // 4. Gold seal ring between shoulder and cap
-  const neckGoldGeo = new THREE.TorusGeometry(0.688, 0.016, 16, 64);
+  const neckGoldGeo = new THREE.TorusGeometry(0.688, 0.016, 12, 44);
   neckGoldGeo.rotateX(Math.PI / 2);
   const neckGold = new THREE.Mesh(neckGoldGeo, goldTrimMat);
   neckGold.position.y = 1.91;
   jarGroup.add(neckGold);
 
   // 5. Screw-on cap core (slightly wider crown)
-  const capGeo = new THREE.CylinderGeometry(0.705, 0.72, 0.34, 64);
+  const capGeo = new THREE.CylinderGeometry(0.705, 0.72, 0.34, 40);
   const capMesh = new THREE.Mesh(capGeo, capMat);
   capMesh.position.y = 2.1;
-  capMesh.castShadow = true;
-  capMesh.receiveShadow = true;
   jarGroup.add(capMesh);
 
   // 6. Cap top bevel disk
-  const capTopGeo = new THREE.CylinderGeometry(0.65, 0.705, 0.05, 64);
+  const capTopGeo = new THREE.CylinderGeometry(0.65, 0.705, 0.05, 40);
   const capTopMesh = new THREE.Mesh(capTopGeo, bodyMat);
   capTopMesh.position.y = 2.295;
-  capTopMesh.castShadow = true;
   jarGroup.add(capTopMesh);
 
   // 7. Recessed top medallion accent
-  const capEmblemGeo = new THREE.TorusGeometry(0.32, 0.009, 10, 48);
+  const capEmblemGeo = new THREE.TorusGeometry(0.32, 0.009, 8, 36);
   capEmblemGeo.rotateX(Math.PI / 2);
   const capEmblem = new THREE.Mesh(capEmblemGeo, goldTrimMat);
   capEmblem.position.y = 2.322;
   jarGroup.add(capEmblem);
 
-  // 8. Authentic InstancedMesh grip ridges around the cap (48 crisp ribs)
-  const ribCount = 48;
-  const ribGeo = new THREE.BoxGeometry(0.022, 0.28, 0.026);
+  // 8. Authentic InstancedMesh grip ridges around the cap (36 crisp ribs)
+  const ribCount = 36;
+  const ribGeo = new THREE.BoxGeometry(0.024, 0.28, 0.026);
   const ribMesh = new THREE.InstancedMesh(ribGeo, capMat, ribCount);
   for (let i = 0; i < ribCount; i++) {
     const theta = (i / ribCount) * Math.PI * 2;
@@ -474,7 +467,6 @@ function buildJarModel(maxAnisotropy) {
   }
   ribMesh.instanceMatrix.needsUpdate = true;
   ribMesh.computeBoundingSphere();
-  ribMesh.castShadow = true;
   jarGroup.add(ribMesh);
 
   // Center vertically around origin inside a wrapper pivot
@@ -622,7 +614,7 @@ function initStudio3D() {
     renderer = new THREE.WebGLRenderer({
       antialias: !isSoftwareGl,
       alpha: true,
-      powerPreference: 'high-performance',
+      powerPreference: 'default',
     });
   } catch {
     if (fallbackEl) fallbackEl.hidden = false;
@@ -632,10 +624,9 @@ function initStudio3D() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(width, height);
-  renderer.shadowMap.enabled = !isSoftwareGl;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = false;
   canvasHost.appendChild(renderer.domElement);
 
   // WebGL context loss safety handlers
@@ -658,24 +649,11 @@ function initStudio3D() {
   pmremGenerator.dispose();
 
   // Balanced 3-point warm/cool studio lighting
-  const hemiLight = new THREE.HemisphereLight(0xdff8e8, 0x0a2e18, 0.95);
+  const hemiLight = new THREE.HemisphereLight(0xdff8e8, 0x0a2e18, 0.98);
   scene.add(hemiLight);
 
-  const keyLight = new THREE.DirectionalLight(0xfff4d6, 2.2);
+  const keyLight = new THREE.DirectionalLight(0xfff4d6, 2.25);
   keyLight.position.set(3.5, 4.8, 4.2);
-  if (!isSoftwareGl) {
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.camera.near = 1;
-    keyLight.shadow.camera.far = 14;
-    const d = 2.6;
-    keyLight.shadow.camera.left = -d;
-    keyLight.shadow.camera.right = d;
-    keyLight.shadow.camera.top = d;
-    keyLight.shadow.camera.bottom = -d;
-    keyLight.shadow.bias = -0.0005;
-    keyLight.shadow.normalBias = 0.02;
-  }
   scene.add(keyLight);
 
   const rimLight = new THREE.DirectionalLight(0x6ee7b7, 1.5);
@@ -686,9 +664,9 @@ function initStudio3D() {
   warmBounce.position.set(2.4, -1.8, -2.0);
   scene.add(warmBounce);
 
-  if (!isSoftwareGl) {
+  if (!isSoftwareGl && window.innerWidth >= 768) {
     RectAreaLightUniformsLib.init();
-    const softbox = new THREE.RectAreaLight(0xffffff, 2.4, 2.8, 4.2);
+    const softbox = new THREE.RectAreaLight(0xffffff, 2.2, 2.8, 4.2);
     softbox.position.set(-3.4, 1.6, 2.8);
     softbox.lookAt(0, 0, 0);
     scene.add(softbox);
@@ -700,7 +678,7 @@ function initStudio3D() {
 
   // Subtle floating studio orbital rings (gold + soft emerald)
   const orbitGroup = new THREE.Group();
-  const ring1Geo = new THREE.TorusGeometry(1.52, 0.014, 16, 96);
+  const ring1Geo = new THREE.TorusGeometry(1.52, 0.014, 12, 64);
   const ring1Mat = new THREE.MeshPhysicalMaterial({
     color: 0xeab308,
     metalness: 0.92,
@@ -712,7 +690,7 @@ function initStudio3D() {
   ring1.rotation.set(Math.PI * 0.42, 0.22, 0.14);
   orbitGroup.add(ring1);
 
-  const ring2Geo = new THREE.TorusGeometry(1.78, 0.008, 12, 96);
+  const ring2Geo = new THREE.TorusGeometry(1.78, 0.008, 10, 64);
   const ring2Mat = new THREE.MeshStandardMaterial({
     color: 0x4ade80,
     metalness: 0.4,
@@ -725,8 +703,8 @@ function initStudio3D() {
   orbitGroup.add(ring2);
   scene.add(orbitGroup);
 
-  // Subtle herbal golden shimmer particles (InstancedMesh > 20 items)
-  const particleCount = 34;
+  // Subtle herbal golden shimmer particles (InstancedMesh)
+  const particleCount = 20;
   const sparkTex = createSparkTexture();
   const particleGeo = new THREE.PlaneGeometry(0.11, 0.11);
   const particleMat = new THREE.MeshBasicMaterial({
@@ -800,13 +778,20 @@ function initStudio3D() {
     chipButtons.get(b.id)?.addEventListener('click', onPick);
   });
 
-  // Responsive resizing
+  // Responsive resizing with cached stage dimensions (zero layout reads per frame)
+  let stageW = width;
+  let stageH = height;
+  let isCompactViewport = window.innerWidth < 680;
+  hotspotsLayer.style.display = isCompactViewport ? 'none' : 'block';
+
   const handleResize = () => {
-    const w = Math.max(260, canvasHost.clientWidth || stage.clientWidth);
-    const h = Math.max(260, canvasHost.clientHeight || stage.clientHeight);
-    camera.aspect = w / h;
+    stageW = Math.max(260, canvasHost.clientWidth || stage.clientWidth);
+    stageH = Math.max(260, canvasHost.clientHeight || stage.clientHeight);
+    isCompactViewport = window.innerWidth < 680;
+    hotspotsLayer.style.display = isCompactViewport ? 'none' : 'block';
+    camera.aspect = stageW / stageH;
     camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
+    renderer.setSize(stageW, stageH);
     if (isSoftwareGl) scheduleFrame();
   };
   const resizeObserver = new ResizeObserver(handleResize);
@@ -817,7 +802,7 @@ function initStudio3D() {
     renderer.compile(scene, camera);
   }
 
-  // Animation loop with IntersectionObserver pause + software-WebGL pacing
+  // Animation loop with IntersectionObserver + visibility pause + software-WebGL pacing
   let frameId = 0;
   let running = false;
   let isVisible = true;
@@ -845,25 +830,25 @@ function initStudio3D() {
   }
 
   const projectHotspots = () => {
-    const w = canvasHost.clientWidth || width;
-    const h = canvasHost.clientHeight || height;
-    const compact = window.innerWidth < 680;
-    hotspotsLayer.style.display = compact ? 'none' : 'block';
-    if (compact) return;
+    if (isCompactViewport) return;
 
     for (let i = 0; i < anchorNodes.length; i++) {
       const item = anchorNodes[i];
       if (!item.el) continue;
       item.node.getWorldPosition(_worldPos);
       _vec3.copy(_worldPos).project(camera);
-      const sx = (_vec3.x * 0.5 + 0.5) * w;
-      const sy = (-_vec3.y * 0.5 + 0.5) * h;
-      item.el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      const sx = Number(((_vec3.x * 0.5 + 0.5) * stageW).toFixed(1));
+      const sy = Number(((-_vec3.y * 0.5 + 0.5) * stageH).toFixed(1));
+      if (item.lastX !== sx || item.lastY !== sy) {
+        item.lastX = sx;
+        item.lastY = sy;
+        item.el.style.transform = `translate3d(${sx}px, ${sy}px, 0) translate(-50%, -50%)`;
+      }
     }
   };
 
   function tick(now = performance.now()) {
-    if (!running || !isVisible) return;
+    if (!running || !isVisible || document.hidden) return;
     const dt = Math.min((now - lastNow) / 1000, 0.05);
     lastNow = now;
     elapsed += dt;
@@ -921,7 +906,7 @@ function initStudio3D() {
   }
 
   function startLoop() {
-    if (!isVisible || running) return;
+    if (!isVisible || document.hidden || running) return;
     running = true;
     lastNow = performance.now();
     tick(lastNow);
@@ -943,9 +928,15 @@ function initStudio3D() {
         stopLoop();
       }
     },
-    { threshold: 0.08 }
+    { threshold: 0.04 }
   );
   io.observe(root);
+
+  const handleVisChange = () => {
+    if (document.hidden) stopLoop();
+    else startLoop();
+  };
+  document.addEventListener('visibilitychange', handleVisChange);
 
   // Initial draw
   startLoop();
@@ -957,6 +948,7 @@ function initStudio3D() {
       stopLoop();
       io.disconnect();
       resizeObserver.disconnect();
+      document.removeEventListener('visibilitychange', handleVisChange);
       controls.dispose();
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
       renderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored);
@@ -978,8 +970,16 @@ function initStudio3D() {
   );
 }
 
+const scheduleInitStudio3D = () => {
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(initStudio3D, { timeout: 300 });
+  } else {
+    window.setTimeout(initStudio3D, 40);
+  }
+};
+
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initStudio3D, { once: true });
+  document.addEventListener('DOMContentLoaded', scheduleInitStudio3D, { once: true });
 } else {
-  initStudio3D();
+  scheduleInitStudio3D();
 }

@@ -3,12 +3,11 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 0. Branded Fast Preloader (waits for active hero image, max 1.2s failsafe)
+  // 0. Branded Fast Preloader (non-blocking, quick fade with 450ms failsafe)
   const preloader = document.getElementById('pagePreloader');
   const preloaderBar = document.getElementById('preloaderBar');
   if (preloader) {
     let preloaderDone = false;
-    const startedAt = performance.now();
 
     const setProgress = (pct) => {
       if (preloaderBar) preloaderBar.style.width = `${pct}%`;
@@ -18,38 +17,27 @@ document.addEventListener('DOMContentLoaded', () => {
       if (preloaderDone) return;
       preloaderDone = true;
       setProgress(100);
-      const elapsed = performance.now() - startedAt;
-      const delay = Math.max(0, 260 - elapsed);
+      document.body.classList.remove('is-preloading');
+      preloader.classList.add('is-hidden');
       window.setTimeout(() => {
-        preloader.classList.add('is-hidden');
-        document.body.classList.remove('is-preloading');
-        window.setTimeout(() => {
-          preloader.style.display = 'none';
-        }, 420);
-      }, delay);
+        preloader.style.display = 'none';
+      }, 260);
     };
 
-    setProgress(45);
+    document.body.classList.remove('is-preloading');
+    setProgress(65);
     const isDesktop = window.matchMedia && window.matchMedia('(min-width: 768px)').matches;
     const criticalImg = document.querySelector(
       isDesktop ? '.hero-desktop-media img' : '.hero-mobile-img'
     );
 
-    if (criticalImg) {
-      if (criticalImg.complete) {
-        setProgress(90);
-        hidePreloader();
-      } else {
-        setProgress(65);
-        criticalImg.addEventListener('load', hidePreloader, { once: true });
-        criticalImg.addEventListener('error', hidePreloader, { once: true });
-      }
+    if (criticalImg && !criticalImg.complete) {
+      criticalImg.addEventListener('load', hidePreloader, { once: true });
+      criticalImg.addEventListener('error', hidePreloader, { once: true });
+      window.setTimeout(hidePreloader, 450);
     } else {
       hidePreloader();
     }
-
-    // Hard failsafe so users are never stuck waiting on slow networks
-    window.setTimeout(hidePreloader, 1200);
   }
 
   const ORDER_STORAGE_KEY = 'sunshine_ayushuddhi_last_order';
@@ -238,7 +226,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!noClone || loopReset) {
       let scrollAcc = track.scrollLeft;
+      let isInViewport = true;
+      let cachedStepWidth = 0;
+      let cachedMaxScroll = 0;
+      let cachedHalfWidth = 0;
+
+      const measureTrack = () => {
+        const firstCard = track.firstElementChild;
+        const secondCard = firstCard ? firstCard.nextElementSibling : null;
+        cachedStepWidth =
+          firstCard && secondCard ? secondCard.offsetLeft - firstCard.offsetLeft : 0;
+        cachedMaxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        cachedHalfWidth = track.scrollWidth / 2;
+      };
+      measureTrack();
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(measureTrack).observe(track);
+      }
+
+      const startSliderLoop = () => {
+        if (rafId !== null || !isInViewport || document.hidden) return;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(stepAutoScroll);
+      };
+
+      const stopSliderLoop = () => {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      };
+
       const stepAutoScroll = (now) => {
+        rafId = null;
+        if (!isInViewport || document.hidden) return;
+
         const dt = Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
 
@@ -249,28 +271,17 @@ document.addEventListener('DOMContentLoaded', () => {
           scrollAcc += 42 * dt;
           if (loopReset) {
             let safety = 0;
-            while (safety < 12) {
+            while (safety < 8 && cachedStepWidth > 0 && scrollAcc >= cachedStepWidth) {
               const firstCard = track.firstElementChild;
-              const secondCard = firstCard ? firstCard.nextElementSibling : null;
-              if (!firstCard || !secondCard) break;
-              const stepWidth =
-                secondCard.getBoundingClientRect().left - firstCard.getBoundingClientRect().left;
-              if (
-                stepWidth <= 0 ||
-                scrollAcc < stepWidth ||
-                track.scrollWidth - stepWidth < track.clientWidth
-              ) {
-                break;
-              }
+              if (!firstCard || cachedMaxScroll < cachedStepWidth) break;
               track.appendChild(firstCard);
-              scrollAcc -= stepWidth;
+              scrollAcc -= cachedStepWidth;
               safety += 1;
             }
             track.scrollLeft = scrollAcc;
           } else {
-            const halfWidth = track.scrollWidth / 2;
-            if (halfWidth > 0 && scrollAcc >= halfWidth) {
-              scrollAcc -= halfWidth;
+            if (cachedHalfWidth > 0 && scrollAcc >= cachedHalfWidth) {
+              scrollAcc -= cachedHalfWidth;
             }
             track.scrollLeft = scrollAcc;
           }
@@ -280,7 +291,27 @@ document.addEventListener('DOMContentLoaded', () => {
         rafId = requestAnimationFrame(stepAutoScroll);
       };
 
-      rafId = requestAnimationFrame(stepAutoScroll);
+      if ('IntersectionObserver' in window) {
+        const sliderIo = new IntersectionObserver(
+          (entries) => {
+            isInViewport = Boolean(entries[0]?.isIntersecting);
+            if (isInViewport) {
+              startSliderLoop();
+            } else {
+              stopSliderLoop();
+            }
+          },
+          { rootMargin: '120px 0px' }
+        );
+        sliderIo.observe(sliderRoot);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopSliderLoop();
+        else startSliderLoop();
+      });
+
+      startSliderLoop();
     }
 
     sliderRoot.addEventListener('mouseenter', () => {
@@ -343,26 +374,70 @@ document.addEventListener('DOMContentLoaded', () => {
     track.innerHTML = originalHTML + originalHTML;
 
     let isHoveredOrTouched = false;
+    let isInViewport = true;
+    let revRafId = null;
     let lastTime = performance.now();
+    let cachedHalfWidth = track.scrollWidth / 2;
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => {
+        cachedHalfWidth = track.scrollWidth / 2;
+      }).observe(track);
+    }
 
     const prefersReduced =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    const startReviewsLoop = () => {
+      if (revRafId !== null || !isInViewport || document.hidden || prefersReduced) return;
+      lastTime = performance.now();
+      revRafId = requestAnimationFrame(stepReviewsScroll);
+    };
+
+    const stopReviewsLoop = () => {
+      if (revRafId !== null) {
+        cancelAnimationFrame(revRafId);
+        revRafId = null;
+      }
+    };
+
     const stepReviewsScroll = (now) => {
+      revRafId = null;
+      if (!isInViewport || document.hidden || prefersReduced) return;
+
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      if (!prefersReduced && !isHoveredOrTouched) {
+      if (!isHoveredOrTouched) {
         track.scrollLeft += 38 * dt;
-        const halfWidth = track.scrollWidth / 2;
-        if (halfWidth > 0 && track.scrollLeft >= halfWidth) {
-          track.scrollLeft -= halfWidth;
+        if (cachedHalfWidth > 0 && track.scrollLeft >= cachedHalfWidth) {
+          track.scrollLeft -= cachedHalfWidth;
         }
       }
-      requestAnimationFrame(stepReviewsScroll);
+      revRafId = requestAnimationFrame(stepReviewsScroll);
     };
 
-    requestAnimationFrame(stepReviewsScroll);
+    if ('IntersectionObserver' in window) {
+      const revIo = new IntersectionObserver(
+        (entries) => {
+          isInViewport = Boolean(entries[0]?.isIntersecting);
+          if (isInViewport) {
+            startReviewsLoop();
+          } else {
+            stopReviewsLoop();
+          }
+        },
+        { rootMargin: '120px 0px' }
+      );
+      revIo.observe(sliderRoot);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopReviewsLoop();
+      else startReviewsLoop();
+    });
+
+    startReviewsLoop();
 
     sliderRoot.addEventListener('mouseenter', () => {
       isHoveredOrTouched = true;
@@ -799,23 +874,8 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.04, rootMargin: '40px 0px -10px 0px' }
     );
     revealTargets.forEach((el) => revealIo.observe(el));
-  }
-
-  // 11. Subtle GPU 3D Tilt on Desktop Cards
-  if (!reducedMotion && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.symptom-card, .cert-card, .ingredient-card').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width - 0.5;
-        const py = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(700px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg) translateY(-2px)`;
-      });
-      card.addEventListener('pointerleave', () => {
-        card.style.transform = '';
-      });
-    });
   }
 });
