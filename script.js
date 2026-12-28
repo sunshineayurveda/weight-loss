@@ -734,27 +734,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 7. Interactive Timeline Reveal Button
-  const timelineToggleBtn = document.getElementById('timelineToggleBtn');
-  const timelineStepsPanel = document.getElementById('timelineStepsPanel');
-
-  if (timelineToggleBtn && timelineStepsPanel) {
-    const toggleBadge = timelineToggleBtn.querySelector('[data-toggle-badge]');
-    timelineToggleBtn.addEventListener('click', () => {
-      const isHidden = timelineStepsPanel.hasAttribute('hidden');
-      if (isHidden) {
-        timelineStepsPanel.removeAttribute('hidden');
-        timelineToggleBtn.setAttribute('aria-expanded', 'true');
-        if (toggleBadge) toggleBadge.textContent = 'છુપાવો ▲';
-      } else {
-        timelineStepsPanel.setAttribute('hidden', '');
-        timelineToggleBtn.setAttribute('aria-expanded', 'false');
-        if (toggleBadge) toggleBadge.textContent = '4 સ્ટેપ જુઓ';
-      }
-    });
-  }
-
-  // 8. Interactive Ingredients / Features Reveal Button
+  // 7. Interactive Ingredients / Features Reveal Button
   const ingredientsToggleBtn = document.getElementById('ingredientsToggleBtn');
   const ingredientsPanel = document.getElementById('ingredientsPanel');
 
