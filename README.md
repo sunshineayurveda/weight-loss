@@ -9,12 +9,12 @@ Built with pure **HTML5**, **CSS3**, and **Vanilla JavaScript** powered by **Vit
 ## ✨ Key Features
 
 - **Fast Branded Preloader & Responsive Hero**: Forest-green and sunshine-gold preloader (`max 1.2s` failsafe), dedicated mobile overlay hero banner and desktop split hero with preloaded critical imagery.
-- **Urgency Announcement Marquee**: Continuous smooth-scrolling ticker highlighting *All India Delivery Available* and *Up to 35% OFF Discount Offer*.
+- **Urgency Announcement Marquee**: Continuous smooth-scrolling ticker highlighting *All India Delivery Available* and *Up to 45% OFF Discount Offer*.
 - **Customer Video Reviews**: Vertical reel-style video cards showcasing real customer transformations with custom play controls, compressed MP4 streams, lightweight poster thumbnails, and on-demand loading (`preload="none"`).
 - **Symptoms & Expert Doctor Guidance**: Symptom breakdown cards paired with an auto-scrolling video carousel featuring Ayurvedic guidance from **Dr. Chandrika (BAMS, GAU)**.
 - **Interactive "How It Works" Timeline**: Expandable 4-step detox and metabolism workflow revealed on click.
 - **Product Showcase, Certifications & Formula Highlights**: Product highlights (Natural Formula, Chemical Free, No Artificial Colour, No Preservatives) along with GMP, ISO, FSSAI (`10725997000339`), and 100% Vegetarian badges.
-- **Cash on Delivery Order Form & Receipt**: Gujarati lead capture form (`₹2199` M.R.P → `₹1499` offer price) with Indian 10-digit mobile number validation, instant order confirmation receipt, and `localStorage` persistence.
+- **Cash on Delivery Order Form & Receipt**: Gujarati lead capture form (`₹2199` M.R.P → `₹1199` offer price) with Indian 10-digit mobile number validation, WhatsApp order integration (`8866540365`), instant order confirmation receipt, and `localStorage` persistence.
 - **Customer Reviews & Interactive FAQ**: Smooth auto-scrolling customer testimonials and a collapsed-by-default accordion FAQ section.
 
 ---
@@ -89,5 +89,5 @@ This repository includes `.github/workflows/deploy.yml`, which automatically bui
 
 - **Product**: Sunshine Ayushuddhi Detox Powder
 - **Net Weight**: 200 g
-- **Offer Price**: ₹1,499 COD (M.R.P ₹2,199)
+- **Offer Price**: ₹1,199 COD (M.R.P ₹2,199)
 - **Certifications**: FSSAI (`10725997000339`), GMP, ISO Certified, 100% Vegetarian

@@ -1854,6 +1854,32 @@ textarea.form-input {
   font-size: 1rem;
 }
 
+.btn-whatsapp-order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: linear-gradient(180deg, #25d366, #128c7e);
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 800;
+  padding: 12px 18px;
+  border-radius: 12px;
+  text-decoration: none;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 18px rgba(18, 140, 126, 0.3);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.btn-whatsapp-order:hover {
+  filter: brightness(1.06);
+}
+
+.btn-whatsapp-order:active {
+  transform: scale(0.98);
+}
+
 .btn-reset-order {
   background: none;
   border: none;

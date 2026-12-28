@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const ORDER_STORAGE_KEY = 'sunshine_ayushuddhi_last_order';
-  const OFFER_PRICE = 1499;
+  const OFFER_PRICE = 1199;
 
   // 1. Safe Image Fallbacks
   document.querySelectorAll('img[data-fallback]').forEach((img) => {
@@ -573,6 +573,22 @@ document.addEventListener('DOMContentLoaded', () => {
     return { ok: true, digits };
   };
 
+  const WHATSAPP_NUMBER = '918866540365';
+  const whatsappOrderLink = document.getElementById('whatsappOrderLink');
+
+  const buildWhatsAppOrderUrl = (receipt) => {
+    const lines = [
+      '🌿 *નવો ઓર્ડર — Sunshine Ayushuddhi Detox Powder*',
+      `ઓર્ડર નંબર: ${receipt.orderId}`,
+      'પ્રોડક્ટ: Ayushuddhi Detox Powder (200 g)',
+      `રકમ: ₹${receipt.amount} (Cash on Delivery)`,
+      `નામ: ${receipt.name}`,
+      `મોબાઈલ નંબર: ${receipt.phone}`,
+      `સરનામું: ${receipt.address}`,
+    ];
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
   const showReceipt = (receipt) => {
     if (!receiptCard || !orderForm) return;
     document.getElementById('recOrderId').textContent = receipt.orderId;
@@ -580,6 +596,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('recPhone').textContent = receipt.phone;
     document.getElementById('recAddress').textContent = receipt.address;
     document.getElementById('recAmount').textContent = `₹${receipt.amount}`;
+    if (whatsappOrderLink) {
+      whatsappOrderLink.setAttribute('href', buildWhatsAppOrderUrl(receipt));
+    }
     orderForm.style.display = 'none';
     receiptCard.classList.add('is-visible');
   };
@@ -675,6 +694,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // Ignore storage errors
       }
       showReceipt(receipt);
+
+      if (whatsappOrderLink) {
+        whatsappOrderLink.click();
+      }
     });
   }
 
