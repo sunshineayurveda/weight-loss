@@ -2828,6 +2828,13 @@ body.is-preloading {
   gap: 8px 12px;
 }
 
+.studio3d-offer-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .studio3d-offer-tag {
   display: inline-flex;
   align-items: center;
@@ -2843,6 +2850,21 @@ body.is-preloading {
   text-transform: uppercase;
   white-space: nowrap;
   box-shadow: 0 2px 10px rgba(234, 179, 8, 0.18);
+}
+
+.studio3d-offer-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(220, 38, 38, 0.2);
+  border: 1px solid rgba(248, 113, 113, 0.65);
+  color: #fef08a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .studio3d-benefit-cta {

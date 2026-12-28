@@ -878,4 +878,43 @@ document.addEventListener('DOMContentLoaded', () => {
     );
     revealTargets.forEach((el) => revealIo.observe(el));
   }
+
+  // 11. Looping 2-Hour Offer Countdown Timer
+  const offerLoopTimer = document.getElementById('offerLoopTimer');
+  if (offerLoopTimer) {
+    const TWO_HOURS_SEC = 2 * 60 * 60;
+    let timerInterval = null;
+
+    const pad = (n) => (n < 10 ? `0${n}` : `${n}`);
+
+    const renderOfferTimer = () => {
+      const elapsedSec = Math.floor(Date.now() / 1000) % TWO_HOURS_SEC;
+      const remaining = TWO_HOURS_SEC - elapsedSec;
+      const hrs = Math.floor(remaining / 3600);
+      const mins = Math.floor((remaining % 3600) / 60);
+      const secs = remaining % 60;
+      offerLoopTimer.textContent = `⏳ ${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    };
+
+    const startOfferTimer = () => {
+      if (timerInterval !== null) return;
+      renderOfferTimer();
+      timerInterval = window.setInterval(renderOfferTimer, 1000);
+    };
+
+    const stopOfferTimer = () => {
+      if (timerInterval === null) return;
+      window.clearInterval(timerInterval);
+      timerInterval = null;
+    };
+
+    startOfferTimer();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopOfferTimer();
+      } else {
+        startOfferTimer();
+      }
+    });
+  }
 });
