@@ -730,4 +730,89 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // 8. Interactive Ingredients / Features Reveal Button
+  const ingredientsToggleBtn = document.getElementById('ingredientsToggleBtn');
+  const ingredientsPanel = document.getElementById('ingredientsPanel');
+
+  if (ingredientsToggleBtn && ingredientsPanel) {
+    const toggleBadge = ingredientsToggleBtn.querySelector('[data-toggle-badge]');
+    ingredientsToggleBtn.addEventListener('click', () => {
+      const isHidden = ingredientsPanel.hasAttribute('hidden');
+      if (isHidden) {
+        ingredientsPanel.removeAttribute('hidden');
+        ingredientsToggleBtn.setAttribute('aria-expanded', 'true');
+        if (toggleBadge) toggleBadge.textContent = 'છુપાવો ▲';
+      } else {
+        ingredientsPanel.setAttribute('hidden', '');
+        ingredientsToggleBtn.setAttribute('aria-expanded', 'false');
+        if (toggleBadge) toggleBadge.textContent = 'વિગત જુઓ';
+      }
+    });
+  }
+
+  // 9. Interactive Certificates Reveal Button
+  const certToggleBtn = document.getElementById('certToggleBtn');
+  const certPanel = document.getElementById('certPanel');
+
+  if (certToggleBtn && certPanel) {
+    const toggleBadge = certToggleBtn.querySelector('[data-toggle-badge]');
+    certToggleBtn.addEventListener('click', () => {
+      const isHidden = certPanel.hasAttribute('hidden');
+      if (isHidden) {
+        certPanel.removeAttribute('hidden');
+        certToggleBtn.setAttribute('aria-expanded', 'true');
+        if (toggleBadge) toggleBadge.textContent = 'છુપાવો ▲';
+      } else {
+        certPanel.setAttribute('hidden', '');
+        certToggleBtn.setAttribute('aria-expanded', 'false');
+        if (toggleBadge) toggleBadge.textContent = '4 પ્રમાણ-પત્ર જુઓ';
+      }
+    });
+  }
+
+  // 10. Smooth Scroll-Reveal Animations (compositor-only opacity + transform)
+  const revealTargets = Array.from(
+    document.querySelectorAll(
+      '.sec-head, .symptom-card, .conseq-card, .offer-pack-card, .faq-item, [data-reveal]'
+    )
+  ).filter((el) => !el.closest('[hidden], .timeline-collapsible, .ingredients-collapsible, .cert-collapsible'));
+  const reducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  revealTargets.forEach((el) => {
+    if (!el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', '');
+  });
+
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    revealTargets.forEach((el) => el.classList.add('is-revealed'));
+  } else {
+    const revealIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            revealIo.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+    revealTargets.forEach((el) => revealIo.observe(el));
+  }
+
+  // 11. Subtle GPU 3D Tilt on Desktop Cards
+  if (!reducedMotion && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.symptom-card, .cert-card, .ingredient-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(700px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg) translateY(-2px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
 });

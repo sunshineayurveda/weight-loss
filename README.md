@@ -13,7 +13,7 @@ Built with pure **HTML5**, **CSS3**, and **Vanilla JavaScript** powered by **Vit
 - **Customer Video Reviews**: Vertical reel-style video cards showcasing real customer transformations with custom play controls, compressed MP4 streams, lightweight poster thumbnails, and on-demand loading (`preload="none"`).
 - **Symptoms & Expert Doctor Guidance**: Symptom breakdown cards paired with an auto-scrolling video carousel featuring Ayurvedic guidance from **Dr. Chandrika (BAMS, GAU)**.
 - **Interactive "How It Works" Timeline**: Expandable 4-step detox and metabolism workflow revealed on click.
-- **Product Showcase, Certifications & Formula Highlights**: Product highlights (Natural Formula, Chemical Free, No Artificial Colour, No Preservatives, Natural Saunf flavour) along with GMP, ISO, FSSAI (`10725997000339`), and 100% Vegetarian badges.
+- **Product Showcase, Certifications & Formula Highlights**: Product highlights (Natural Formula, Chemical Free, No Artificial Colour, No Preservatives) along with GMP, ISO, FSSAI (`10725997000339`), and 100% Vegetarian badges.
 - **Cash on Delivery Order Form & Receipt**: Gujarati lead capture form (`₹2199` M.R.P → `₹1499` offer price) with Indian 10-digit mobile number validation, instant order confirmation receipt, and `localStorage` persistence.
 - **Customer Reviews & Interactive FAQ**: Smooth auto-scrolling customer testimonials and a collapsed-by-default accordion FAQ section.
 

@@ -114,7 +114,7 @@ textarea {
 /* ===== SECTION HEADER BLOCK ===== */
 .sec-head {
   text-align: center;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .sec-kicker {
@@ -411,7 +411,7 @@ textarea {
 /* ===== ④ SYMPTOMS SECTION ===== */
 .symptoms-section {
   background: #ffffff;
-  padding: 26px 14px;
+  padding: 16px 14px;
   border-top: 1px solid var(--brand-cream-soft);
 }
 
@@ -474,13 +474,13 @@ textarea {
 /* ===== AUTO-SCROLL MEDIA SLIDER (5 ITEMS) ===== */
 .showcase-slider-section {
   background: #ffffff;
-  padding: 22px 14px;
+  padding: 16px 14px;
   border-bottom: 1px solid var(--brand-border);
 }
 
 .media-slider-block {
-  margin-top: 18px;
-  padding-top: 16px;
+  margin-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--brand-border);
   text-align: left;
 }
@@ -766,15 +766,15 @@ textarea {
 .conseq-section {
   background: var(--brand-darker);
   color: #ffffff;
-  padding: 26px 14px;
+  padding: 16px 14px;
   text-align: center;
 }
 
 .conseq-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
 .conseq-card {
@@ -817,11 +817,11 @@ textarea {
 
 .conseq-warning {
   max-width: 620px;
-  margin: 0 auto 14px;
+  margin: 0 auto 10px;
   background: linear-gradient(135deg, var(--brand-dark), #0d381e);
   border: 2px solid rgba(234, 179, 8, 0.45);
   border-radius: 12px;
-  padding: 12px 16px;
+  padding: 10px 14px;
   font-size: 0.88rem;
   font-weight: 700;
   line-height: 1.5;
@@ -850,7 +850,7 @@ textarea {
 /* ===== ⑥ TIMELINE "HOW IT WORKS" SECTION ===== */
 .timeline-section {
   background: var(--brand-cream);
-  padding: 26px 14px;
+  padding: 12px 14px;
   text-align: center;
 }
 
@@ -862,8 +862,8 @@ textarea {
   gap: 8px 12px;
   width: 100%;
   max-width: 560px;
-  margin: 4px auto 0;
-  padding: 13px 20px;
+  margin: 0 auto;
+  padding: 11px 18px;
   border-radius: 14px;
   border: 2px solid var(--brand-gold);
   background: linear-gradient(135deg, var(--brand-dark), var(--brand-accent));
@@ -911,7 +911,7 @@ textarea {
 }
 
 .timeline-collapsible {
-  margin-top: 18px;
+  margin-top: 12px;
 }
 
 .timeline-collapsible[hidden] {
@@ -1042,8 +1042,8 @@ textarea {
 .product-section {
   background: var(--brand-dark);
   color: #ffffff;
-  padding: 26px 14px;
-  margin-top: 20px;
+  padding: 18px 14px;
+  margin-top: 0;
   text-align: center;
 }
 
@@ -1055,13 +1055,15 @@ textarea {
 }
 
 .product-img-frame {
-  width: 190px;
+  width: 100%;
+  max-width: 310px;
   aspect-ratio: 1 / 1;
   margin: 0 auto;
   border-radius: 18px;
-  background: radial-gradient(circle at center, #ffffff 55%, #e8f3ea 100%);
-  padding: 10px;
-  border: 1px solid rgba(234, 179, 8, 0.45);
+  background: #ecffe9;
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid rgba(234, 179, 8, 0.55);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
   animation: prod-float 3.5s ease-in-out infinite;
 }
@@ -1069,8 +1071,8 @@ textarea {
 .product-img-frame img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  border-radius: 12px;
+  object-fit: cover;
+  display: block;
 }
 
 .product-features {
@@ -1106,15 +1108,27 @@ textarea {
 /* ===== ⑧ TRUST CERTIFICATES SECTION ===== */
 .cert-section {
   background: var(--brand-cream);
-  padding: 26px 14px;
+  padding: 12px 14px;
   text-align: center;
+}
+
+.cert-collapsible {
+  margin-top: 12px;
+}
+
+.cert-collapsible[hidden] {
+  display: none;
+}
+
+.cert-collapsible:not([hidden]) {
+  animation: timeline-reveal 0.26s ease-out;
 }
 
 .cert-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 0;
 }
 
 .cert-card {
@@ -1166,15 +1180,28 @@ textarea {
 /* ===== ⑨ INGREDIENTS & DOSAGE SECTION ===== */
 .ingredients-section {
   background: #ffffff;
-  padding: 26px 14px;
+  padding: 12px 14px;
   border-top: 1px solid var(--brand-cream-soft);
+  text-align: center;
+}
+
+.ingredients-collapsible {
+  margin-top: 12px;
+}
+
+.ingredients-collapsible[hidden] {
+  display: none;
+}
+
+.ingredients-collapsible:not([hidden]) {
+  animation: timeline-reveal 0.26s ease-out;
 }
 
 .ingredients-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 0;
   text-align: left;
 }
 
@@ -1456,7 +1483,7 @@ textarea {
 /* ===== ⑩ ORDER FORM SECTION ===== */
 .order-section {
   background: #ffffff;
-  padding: 26px 14px;
+  padding: 16px 14px;
   border-top: 1px solid var(--brand-cream-soft);
 }
 
@@ -1465,14 +1492,14 @@ textarea {
   margin: 0 auto;
   background: var(--brand-cream);
   border-radius: 18px;
-  padding: 16px 14px;
+  padding: 14px 12px;
   border: 1px solid var(--brand-border);
   box-shadow: 0 10px 26px rgba(19, 78, 42, 0.1);
 }
 
 .order-intro {
   text-align: center;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .order-claim {
@@ -1542,11 +1569,11 @@ textarea {
   background: #ffffff;
   border: 2px solid var(--brand-accent);
   border-radius: 16px;
-  padding: 16px 14px;
+  padding: 14px 12px;
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
   box-shadow: 0 2px 10px rgba(19, 78, 42, 0.06);
 }
 
@@ -1841,7 +1868,7 @@ textarea.form-input {
 /* ===== ⑪ CUSTOMER REVIEWS SECTION ===== */
 .reviews-section {
   background: var(--brand-cream);
-  padding: 26px 14px;
+  padding: 16px 14px;
   border-top: 1px solid var(--brand-cream-soft);
 }
 
@@ -1949,7 +1976,7 @@ textarea.form-input {
 /* ===== ⑫ FAQ ACCORDION SECTION ===== */
 .faq-section {
   background: #ffffff;
-  padding: 26px 14px;
+  padding: 16px 14px;
   border-top: 1px solid var(--brand-cream-soft);
 }
 
@@ -2026,7 +2053,7 @@ textarea.form-input {
 .urgency-section {
   background: linear-gradient(to bottom, var(--brand-dark), var(--brand-darker));
   color: #ffffff;
-  padding: 28px 14px;
+  padding: 18px 14px;
   text-align: center;
 }
 
@@ -2049,7 +2076,7 @@ textarea.form-input {
 
 .urgency-sub {
   max-width: 600px;
-  margin: 0 auto 16px;
+  margin: 0 auto 12px;
   font-size: 0.88rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.86);
@@ -2061,7 +2088,7 @@ textarea.form-input {
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px 14px;
-  margin-top: 14px;
+  margin-top: 10px;
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--brand-cream-soft);
@@ -2071,7 +2098,7 @@ textarea.form-input {
   background: var(--brand-footer);
   color: #9ab8a3;
   text-align: center;
-  padding: 28px 16px;
+  padding: 18px 16px;
   font-size: 0.76rem;
   line-height: 1.7;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -2117,7 +2144,7 @@ textarea.form-input {
 .inline-order-cta-wrap {
   display: flex;
   justify-content: center;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
 .inline-order-cta {
@@ -2275,7 +2302,7 @@ textarea.form-input {
 
 @media (min-width: 1024px) {
   .hero-section {
-    padding: 18px 20px;
+    padding: 12px 20px;
   }
 
   .hero-mobile {
@@ -2375,12 +2402,13 @@ textarea.form-input {
   }
 
   .product-split {
-    grid-template-columns: 4fr 8fr;
-    gap: 24px;
+    grid-template-columns: 5fr 7fr;
+    gap: 28px;
   }
 
   .product-img-frame {
-    width: 240px;
+    width: 100%;
+    max-width: 360px;
   }
 
   .cert-grid {
@@ -2494,6 +2522,346 @@ body.is-preloading {
   }
 }
 
+/* ===== OPTION 4: FLOATING 3D STUDIO & BENEFIT EXPLORER ===== */
+.studio3d-section {
+  background: radial-gradient(circle at 50% 24%, #155a2f 0%, #0d3a1e 56%, #082312 100%);
+  padding: 20px 14px;
+  border-top: 1px solid rgba(234, 179, 8, 0.28);
+  border-bottom: 1px solid rgba(234, 179, 8, 0.22);
+}
+
+.studio3d-stage {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  height: 360px;
+  margin: 12px auto 12px;
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(74, 222, 128, 0.14) 0%, rgba(19, 78, 42, 0.25) 45%, rgba(6, 26, 13, 0.92) 100%);
+  border: 1px solid rgba(234, 179, 8, 0.36);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  touch-action: pan-y;
+}
+
+.studio3d-canvas-host {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.studio3d-canvas-host:active {
+  cursor: grabbing;
+}
+
+.studio3d-canvas-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.studio3d-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ecffe9;
+  padding: 12px;
+  z-index: 4;
+}
+
+.studio3d-fallback[hidden] {
+  display: none;
+}
+
+.studio3d-fallback img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* Particle shine burst ring triggered on benefit change */
+.studio3d-shine-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+  border: 2px solid rgba(250, 204, 21, 0.72);
+  box-shadow: 0 0 36px rgba(234, 179, 8, 0.45), inset 0 0 24px rgba(74, 222, 128, 0.3);
+}
+
+.studio3d-shine-burst.is-active {
+  animation: studio-shine-expand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes studio-shine-expand {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.85);
+  }
+}
+
+/* 3D-projected clickable hotspot buttons (desktop) */
+.studio3d-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.studio-hotspot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(8, 35, 18, 0.88);
+  color: #f0fdf4;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  will-change: transform;
+}
+
+.studio-hotspot:hover {
+  background: rgba(19, 78, 42, 0.96);
+  border-color: var(--brand-gold);
+}
+
+.studio-hotspot.is-active {
+  background: #fef9c3;
+  color: #0b2f19;
+  border-color: var(--brand-gold);
+  box-shadow: 0 8px 22px rgba(234, 179, 8, 0.4);
+}
+
+.studio-hotspot-marker {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--hs-color, #eab308);
+  flex-shrink: 0;
+}
+
+.studio-hotspot.is-active .studio-hotspot-marker {
+  box-shadow: 0 0 0 2px #134e2a;
+}
+
+/* Mobile / compact benefit chips */
+.studio3d-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 auto 12px;
+  max-width: 780px;
+}
+
+.studio-chip {
+  padding: 8px 13px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(234, 179, 8, 0.34);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ecfdf5;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.15s ease;
+}
+
+.studio-chip:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.studio-chip.is-active {
+  background: var(--brand-gold);
+  color: #0b2f19;
+  border-color: var(--brand-gold);
+}
+
+/* Spring-animated benefit detail panel */
+.studio3d-benefit-panel {
+  max-width: 680px;
+  margin: 0 auto 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(234, 179, 8, 0.42);
+  text-align: left;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+}
+
+.studio3d-benefit-panel[hidden] {
+  display: none;
+}
+
+.studio3d-benefit-panel.is-spring {
+  animation: benefit-spring-in 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes benefit-spring-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.studio3d-benefit-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.studio3d-benefit-meta {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--panel-accent, #facc15);
+  margin-bottom: 2px;
+}
+
+.studio3d-benefit-head h3 {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.studio3d-benefit-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.studio3d-benefit-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.studio3d-benefit-desc {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: rgba(232, 243, 234, 0.94);
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+
+.studio3d-benefit-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.studio3d-benefit-cta {
+  padding: 8px 18px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #facc15, #eab308);
+  color: #0b2f19;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.studio3d-benefit-cta:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.product-features--grid {
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 680px) {
+  .studio3d-stage {
+    height: 440px;
+  }
+
+  .studio3d-chips {
+    display: none;
+  }
+
+  .product-features--grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .studio3d-stage {
+    height: 470px;
+  }
+}
+
+/* ===== SMOOTH SCROLL-REVEAL & SUBTLE 3D TILT HOVER ===== */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.symptom-card,
+.cert-card,
+.ingredient-card,
+.review-card {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+  .symptom-card:hover,
+  .cert-card:hover,
+  .ingredient-card:hover {
+    box-shadow: 0 10px 24px rgba(19, 78, 42, 0.14);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -2503,10 +2871,18 @@ body.is-preloading {
   .sticky-cta,
   .inline-order-cta,
   .preloader-ring,
-  .preloader-leaf {
+  .preloader-leaf,
+  .studio3d-shine-burst.is-active,
+  .studio3d-benefit-panel.is-spring {
     animation: none;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
   .page-preloader {
     transition: none;
   }
 }
+

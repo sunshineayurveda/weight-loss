@@ -6,7 +6,7 @@
     <title>Sunshine Ayushuddhi Detox Powder (200 g) - Reset your body, naturally™</title>
     <meta
       name="description"
-      content="Sunshine Ayushuddhi Detox Powder (200 g) - Reset your body, naturally™. Natural Formula, Chemical Free અને Natural Flavoured (Saunf) સાથે પાચન, ડિટોક્સ અને વજન નિયંત્રણ. કેશ ઓન ડિલિવરી સાથે આજે જ ઓર્ડર કરો."
+      content="Sunshine Ayushuddhi Detox Powder (200 g) - Reset your body, naturally™. Natural Formula અને Chemical Free સાથે બોડી ડિટોક્સ, મેટાબોલિઝમ અને વજન નિયંત્રણ. કેશ ઓન ડિલિવરી સાથે આજે જ ઓર્ડર કરો."
     />
     <meta property="og:title" content="Sunshine Ayushuddhi Detox Powder (200 g) - Reset your body, naturally™" />
     <meta
@@ -93,7 +93,7 @@
               <span>પેટની ચરબીથી પરેશાન છો?</span>
             </h1>
             <p class="hero-desktop-desc">
-              Reset your body, naturally™ — Natural Formula, Chemical Free અને વરિયાળી (Saunf) ના કુદરતી સ્વાદ સાથે આંતરડાનું ડિટોક્સ, મેટાબોલિઝમ સુધારો અને ભૂખ-ક્રેવિંગ્સ પર કુદરતી નિયંત્રણ મેળવો.
+              Reset your body, naturally™ — Natural Formula અને Chemical Free ફોર્મ્યુલા સાથે આંતરડાનું ડિટોક્સ, મેટાબોલિઝમ સુધારો અને ભૂખ-ક્રેવિંગ્સ પર કુદરતી નિયંત્રણ મેળવો.
             </p>
             <div class="hero-meta-line">
               <span>Natural Formula</span>
@@ -595,34 +595,64 @@
         </div>
       </section>
 
-      <!-- ⑦ CORE PRODUCT SHOWCASE SECTION -->
-      <section class="product-section">
+      <!-- ⑦ FLOATING 3D STUDIO & INTERACTIVE BENEFIT EXPLORER -->
+      <section class="product-section studio3d-section" id="studio3dRoot">
         <div class="container">
-          <div class="sec-head">
-            <p class="sec-kicker sec-kicker--gold">🍃 ઉત્પાદ પ્રોફાઈલ</p>
+          <div class="sec-head" data-reveal>
+            <p class="sec-kicker sec-kicker--gold">360° ઇન્ટરેક્ટિવ 3D સ્ટુડિયો</p>
             <h2 class="sec-title sec-title--gold">મળો Sunshine Ayushuddhi Detox Powder થી</h2>
-            <p class="sec-sub sec-sub--light">Reset your body, naturally™ — સંપૂર્ણ બોડી ડિટોક્સ, મેટાબોલિઝમ અને ક્રેવિંગ કંટ્રોલ માટે Net Weight: 200 g</p>
+            <p class="sec-sub sec-sub--light">આંગળી કે માઉસથી ફેરવીને જુઓ · દરેક ફાયદા પર ક્લિક કરીને વિગત જાણો · Net Weight: 200 g</p>
           </div>
 
-          <div class="product-split">
-            <div class="product-img-frame">
+          <div class="studio3d-stage" id="studio3dStage">
+            <!-- Isolated WebGL mount container -->
+            <div class="studio3d-canvas-host" id="studio3dCanvasHost" aria-label="360 ડિગ્રી Sunshine Ayushuddhi Detox Powder 3D મોડેલ"></div>
+
+            <!-- Particle shine burst on benefit select -->
+            <div class="studio3d-shine-burst" id="studioShineBurst" aria-hidden="true"></div>
+
+            <!-- WebGL unavailable fallback -->
+            <div class="studio3d-fallback" id="studio3dFallback" hidden>
               <img
-                src="./assets/aistudio/WhatsApp_Image_2026-12-23_at_4.08.21_PM_a9852daa.jpeg"
-                alt="Sunshine Ayushuddhi Detox Powder 200 g"
+                src="./assets/aistudio/WhatsApp_Image_2026-12-23_at_3.51.56_PM_400fee7f.jpeg"
+                alt="Ayushuddhi Detox Powder - Improves Digestion, Liver Support, Detoxification, Better Skin, Weight Management, Increases Energy, Blood Purification, Boosts Metabolism"
                 data-fallback="Sunshine Ayushuddhi Detox Powder"
                 loading="lazy"
                 referrerpolicy="no-referrer"
               />
             </div>
 
-            <ul class="product-features">
-              <li><span class="product-feat-icon" aria-hidden="true">🌿</span><span>Natural Formula — 100% શુદ્ધ આયુર્વેદિક ડિટોક્સ પાવડર (Net Weight: 200 g)</span></li>
-              <li><span class="product-feat-icon" aria-hidden="true">🧪</span><span>Chemical Free — No Added Artificial Colour • No Preservatives</span></li>
-              <li><span class="product-feat-icon" aria-hidden="true">🌱</span><span>Natural Flavoured (Saunf) — વરિયાળીના કુદરતી અને તાજગીભર્યા સ્વાદ સાથે</span></li>
-              <li><span class="product-feat-icon" aria-hidden="true">⏳</span><span>મેટાબોલિઝમ સુધારે, પેટ સાફ રાખે અને ભૂખ-ક્રેવિંગ્સ (Cravings) કંટ્રોલ કરે</span></li>
-              <li><span class="product-feat-icon" aria-hidden="true">✅</span><span>FSSAI (10725997000339), GMP &amp; ISO Certified | ફ્રી Cash on Delivery</span></li>
-            </ul>
+            <!-- Desktop 3D-projected clickable benefit hotspots -->
+            <div class="studio3d-hotspots" id="studio3dHotspots" role="group" aria-label="ફાયદાના હોટસ્પોટ્સ"></div>
           </div>
+
+          <!-- Mobile / compact benefit selector chips (shown cleanly below 3D canvas) -->
+          <div class="studio3d-chips" id="studioBenefitChips" role="group" aria-label="ફાયદાઓ પસંદ કરો"></div>
+
+          <!-- Spring-animated interactive benefit detail panel -->
+          <article class="studio3d-benefit-panel" id="benefitDetailPanel" aria-live="polite" hidden>
+            <div class="studio3d-benefit-head">
+              <div>
+                <p class="studio3d-benefit-meta" id="benefitPanelMeta">100% Natural Reset</p>
+                <h3 id="benefitPanelTitle">સંપૂર્ણ બોડી ડિટોક્સ</h3>
+              </div>
+              <button type="button" class="studio3d-benefit-close" id="benefitPanelClose" aria-label="વિગત બંધ કરો">×</button>
+            </div>
+            <p class="studio3d-benefit-desc" id="benefitPanelDesc">
+              આંતરડા અને શરીરમાં જમા થયેલા ટોક્સિન્સને કુદરતી રીતે બહાર કાઢી શરીરને અંદરથી હળવું અને શુદ્ધ રાખે છે.
+            </p>
+            <div class="studio3d-benefit-foot">
+              <button type="button" class="studio3d-benefit-cta" data-scroll-order>ઓર્ડર કરો — ₹1499</button>
+            </div>
+          </article>
+
+          <ul class="product-features product-features--grid" data-reveal>
+            <li><span class="product-feat-icon" aria-hidden="true">🌿</span><span>Natural Formula — 100% શુદ્ધ આયુર્વેદિક ડિટોક્સ પાવડર (Net Weight: 200 g)</span></li>
+            <li><span class="product-feat-icon" aria-hidden="true">🧪</span><span>Chemical Free — No Added Artificial Colour • No Preservatives</span></li>
+            <li><span class="product-feat-icon" aria-hidden="true">🌱</span><span>શરીરના ટોક્સિન્સ દૂર કરી કુદરતી રીતે એનર્જી અને સ્ફૂર્તિ વધારે</span></li>
+            <li><span class="product-feat-icon" aria-hidden="true">⏳</span><span>મેટાબોલિઝમ સુધારે, પેટ સાફ રાખે અને ભૂખ-ક્રેવિંગ્સ (Cravings) કંટ્રોલ કરે</span></li>
+            <li><span class="product-feat-icon" aria-hidden="true">✅</span><span>FSSAI (10725997000339), GMP &amp; ISO Certified | ફ્રી Cash on Delivery</span></li>
+          </ul>
         </div>
       </section>
 
@@ -719,142 +749,93 @@
         </div>
       </section>
 
-      <!-- ⑧ TRUST CERTIFICATES SECTION -->
-      <section class="cert-section">
-        <div class="container">
-          <div class="sec-head">
-            <p class="sec-kicker">🏅 પ્રમાણ-પત્ર</p>
-            <h2 class="sec-title">ગુણવત્તા અને સુરક્ષાની <span>સંપૂર્ણ ખાતરી</span></h2>
-            <p class="sec-sub">સંપૂર્ણ રીતે Certified અને Trusted — તમારા સ્વાસ્થ્ય માટે એકદમ Safe</p>
-          </div>
-
-          <div class="cert-grid">
-            <div class="cert-card">
-              <svg viewBox="0 0 100 100" aria-hidden="true">
-                <circle cx="50" cy="50" r="45" fill="#ecfdf5" stroke="#134e2a" stroke-width="3" />
-                <circle cx="50" cy="50" r="38" fill="none" stroke="#15803d" stroke-width="1.5" stroke-dasharray="4 3" />
-                <text x="50" y="34" text-anchor="middle" fill="#134e2a" font-size="9" font-weight="800">CERTIFIED</text>
-                <text x="50" y="55" text-anchor="middle" fill="#15803d" font-size="20" font-weight="900">GMP</text>
-                <text x="50" y="72" text-anchor="middle" fill="#134e2a" font-size="8" font-weight="700">QUALITY ASSURED</text>
-              </svg>
-              <div class="cert-name">GMP Certified</div>
-              <div class="cert-desc">Good Manufacturing Practice</div>
-            </div>
-
-            <div class="cert-card">
-              <svg viewBox="0 0 100 100" aria-hidden="true">
-                <circle cx="50" cy="50" r="45" fill="#fefce8" stroke="#ca8a04" stroke-width="3" />
-                <circle cx="50" cy="50" r="38" fill="none" stroke="#eab308" stroke-width="1.5" />
-                <text x="50" y="34" text-anchor="middle" fill="#854d0e" font-size="8.5" font-weight="800">STANDARD</text>
-                <text x="50" y="55" text-anchor="middle" fill="#134e2a" font-size="20" font-weight="900">ISO</text>
-                <text x="50" y="72" text-anchor="middle" fill="#854d0e" font-size="7.5" font-weight="700">CERTIFIED QUALITY</text>
-              </svg>
-              <div class="cert-name">ISO Certified</div>
-              <div class="cert-desc">International Quality Standard</div>
-            </div>
-
-            <div class="cert-card">
-              <svg viewBox="0 0 100 100" aria-hidden="true">
-                <circle cx="50" cy="50" r="45" fill="#fff7ed" stroke="#ea580c" stroke-width="3" />
-                <circle cx="50" cy="50" r="38" fill="none" stroke="#15803d" stroke-width="1.5" />
-                <text x="50" y="45" text-anchor="middle" fill="#ea580c" font-size="19" font-weight="900">fssai</text>
-                <path d="M26 53h48" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" />
-                <text x="50" y="67" text-anchor="middle" fill="#14532d" font-size="8" font-weight="800">FOOD SAFETY</text>
-                <text x="50" y="78" text-anchor="middle" fill="#7c2d12" font-size="7.5" font-weight="700">10725997000339</text>
-              </svg>
-              <div class="cert-name">FSSAI Licensed</div>
-              <div class="cert-desc tabular-nums">Lic. No: 10725997000339</div>
-            </div>
-
-            <div class="cert-card">
-              <svg viewBox="0 0 100 100" aria-hidden="true">
-                <circle cx="50" cy="50" r="45" fill="#f0fdf4" stroke="#15803d" stroke-width="3" />
-                <rect x="34" y="25" width="32" height="32" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="3" />
-                <circle cx="50" cy="41" r="9" fill="#15803d" />
-                <text x="50" y="76" text-anchor="middle" fill="#14532d" font-size="8.5" font-weight="900">100% VEG</text>
-              </svg>
-              <div class="cert-name">100% Vegetarian</div>
-              <div class="cert-desc">Pure Herbal · Product of Bharat</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- ⑨ PURE FORMULA HIGHLIGHTS & DOSAGE GUIDE SECTION -->
       <section class="ingredients-section">
         <div class="container">
-          <div class="sec-head">
-            <p class="sec-kicker">🌿 શુદ્ધ ફોર્મ્યુલા અને ઉપયોગ વિધિ</p>
-            <h2 class="sec-title">જાણો Ayushuddhi Detox Powder ની <span>ખાસ વિશેષતાઓ</span></h2>
-            <p class="sec-sub">Reset your body, naturally™ — દરરોજ સરળ ઉપયોગ માટે સુરક્ષિત અને કેમિકલ-મુક્ત ફોર્મ્યુલા</p>
+          <button
+            type="button"
+            id="ingredientsToggleBtn"
+            class="timeline-toggle-btn"
+            aria-expanded="false"
+            aria-controls="ingredientsPanel"
+          >
+            <span class="timeline-toggle-label">🌿 જાણો Ayushuddhi Detox Powder ની ખાસ વિશેષતાઓ</span>
+            <span class="timeline-toggle-action" data-toggle-badge>વિગત જુઓ</span>
+          </button>
+
+          <div id="ingredientsPanel" class="ingredients-collapsible" hidden>
+            <div class="sec-head">
+              <p class="sec-kicker">🌿 શુદ્ધ ફોર્મ્યુલા અને ઉપયોગ વિધિ</p>
+              <h2 class="sec-title">જાણો Ayushuddhi Detox Powder ની <span>ખાસ વિશેષતાઓ</span></h2>
+              <p class="sec-sub">Reset your body, naturally™ — દરરોજ સરળ ઉપયોગ માટે સુરક્ષિત અને કેમિકલ-મુક્ત ફોર્મ્યુલા</p>
+            </div>
+
+            <div class="ingredients-grid">
+              <div class="ingredient-card">
+                <div>
+                  <div class="ingredient-top"><span class="ingredient-eng">Natural Formula</span><span class="ingredient-mg">100% Pure</span></div>
+                  <h3>શુદ્ધ કુદરતી જડીબુટ્ટીઓ</h3>
+                </div>
+                <p>શુદ્ધ હર્બલ ડિટોક્સ મિશ્રણ જે શરીરને અંદરથી સ્વચ્છ અને હળવું રાખે છે</p>
+              </div>
+
+              <div class="ingredient-card">
+                <div>
+                  <div class="ingredient-top"><span class="ingredient-eng">Chemical Free</span><span class="ingredient-mg">0% Toxins</span></div>
+                  <h3>કેમિકલ-મુક્ત ફોર્મ્યુલા</h3>
+                </div>
+                <p>કોઈ પણ હાનિકારક રસાયણ વગર દૈનિક ઉપયોગ માટે સંપૂર્ણ સુરક્ષિત</p>
+              </div>
+
+              <div class="ingredient-card">
+                <div>
+                  <div class="ingredient-top"><span class="ingredient-eng">No Artificial Colour</span><span class="ingredient-mg">Pure Blend</span></div>
+                  <h3>કૃત્રિમ રંગ વગર</h3>
+                </div>
+                <p>કોઈ પણ ઉમેરેલા કૃત્રિમ રંગ વગરનું અસલી કુદરતી આયુર્વેદિક સ્વરૂપ</p>
+              </div>
+
+              <div class="ingredient-card">
+                <div>
+                  <div class="ingredient-top"><span class="ingredient-eng">No Preservatives</span><span class="ingredient-mg">Fresh Pack</span></div>
+                  <h3>પ્રિઝર્વેટિવ્સ મુક્ત</h3>
+                </div>
+                <p>કૃત્રિમ પ્રિઝર્વેટિવ્સ વગર લાંબા સમય સુધી તાજું રહેતું શુદ્ધ મિશ્રણ</p>
+              </div>
+
+              <div class="ingredient-card">
+                <div>
+                  <div class="ingredient-top"><span class="ingredient-eng">Body Detox</span><span class="ingredient-mg">Full Reset</span></div>
+                  <h3>સંપૂર્ણ બોડી ડિટોક્સ</h3>
+                </div>
+                <p>શરીરમાં જમા થયેલા ટોક્સિન્સ દૂર કરી હળવાશ અને સ્ફૂર્તિ આપે છે</p>
+              </div>
+
+              <div class="ingredient-card">
+                <div>
+                  <div class="ingredient-top"><span class="ingredient-eng">Net Weight</span><span class="ingredient-mg tabular-nums">200 g</span></div>
+                  <h3>200 ગ્રામ ડિટોક્સ પેક</h3>
+                </div>
+                <p>નિયમિત ડિટોક્સ અને વેઈટ મેનેજમેન્ટ કોર્સ માટે પર્યાપ્ત જથ્થો</p>
+              </div>
+
+              <div class="ingredient-card">
+                <div>
+                  <div class="ingredient-top"><span class="ingredient-eng">Gut Reset</span><span class="ingredient-mg">Digestion</span></div>
+                  <h3>પાચન અને આંતરડાની સફાઈ</h3>
+                </div>
+                <p>ગેસ, કબજિયાત, અપચો અને પેટનું ભારેપણું દૂર કરવામાં મદદરૂપ</p>
+              </div>
+
+              <div class="ingredient-card">
+                <div>
+                  <div class="ingredient-top"><span class="ingredient-eng">Metabolism</span><span class="ingredient-mg">Weight Control</span></div>
+                  <h3>મેટાબોલિઝમ સપોર્ટ</h3>
+                </div>
+                <p>ક્રેવિંગ્સ ઘટાડી કુદરતી રીતે ચરબી અને વજન નિયંત્રણમાં સહાયક</p>
+              </div>
+            </div>
           </div>
-
-          <div class="ingredients-grid">
-            <div class="ingredient-card">
-              <div>
-                <div class="ingredient-top"><span class="ingredient-eng">Natural Formula</span><span class="ingredient-mg">100% Pure</span></div>
-                <h3>શુદ્ધ કુદરતી જડીબુટ્ટીઓ</h3>
-              </div>
-              <p>શુદ્ધ હર્બલ ડિટોક્સ મિશ્રણ જે શરીરને અંદરથી સ્વચ્છ અને હળવું રાખે છે</p>
-            </div>
-
-            <div class="ingredient-card">
-              <div>
-                <div class="ingredient-top"><span class="ingredient-eng">Chemical Free</span><span class="ingredient-mg">0% Toxins</span></div>
-                <h3>કેમિકલ-મુક્ત ફોર્મ્યુલા</h3>
-              </div>
-              <p>કોઈ પણ હાનિકારક રસાયણ વગર દૈનિક ઉપયોગ માટે સંપૂર્ણ સુરક્ષિત</p>
-            </div>
-
-            <div class="ingredient-card">
-              <div>
-                <div class="ingredient-top"><span class="ingredient-eng">No Artificial Colour</span><span class="ingredient-mg">Pure Blend</span></div>
-                <h3>કૃત્રિમ રંગ વગર</h3>
-              </div>
-              <p>કોઈ પણ ઉમેરેલા કૃત્રિમ રંગ વગરનું અસલી કુદરતી આયુર્વેદિક સ્વરૂપ</p>
-            </div>
-
-            <div class="ingredient-card">
-              <div>
-                <div class="ingredient-top"><span class="ingredient-eng">No Preservatives</span><span class="ingredient-mg">Fresh Pack</span></div>
-                <h3>પ્રિઝર્વેટિવ્સ મુક્ત</h3>
-              </div>
-              <p>કૃત્રિમ પ્રિઝર્વેટિવ્સ વગર લાંબા સમય સુધી તાજું રહેતું શુદ્ધ મિશ્રણ</p>
-            </div>
-
-            <div class="ingredient-card">
-              <div>
-                <div class="ingredient-top"><span class="ingredient-eng">Natural Saunf</span><span class="ingredient-mg">Great Taste</span></div>
-                <h3>વરિયાળી (Saunf) ફ્લેવર</h3>
-              </div>
-              <p>પીવામાં સરળ અને પેટને ઠંડક આપતો કુદરતી વરિયાળીનો સ્વાદ</p>
-            </div>
-
-            <div class="ingredient-card">
-              <div>
-                <div class="ingredient-top"><span class="ingredient-eng">Net Weight</span><span class="ingredient-mg tabular-nums">200 g</span></div>
-                <h3>200 ગ્રામ ડિટોક્સ પેક</h3>
-              </div>
-              <p>નિયમિત ડિટોક્સ અને વેઈટ મેનેજમેન્ટ કોર્સ માટે પર્યાપ્ત જથ્થો</p>
-            </div>
-
-            <div class="ingredient-card">
-              <div>
-                <div class="ingredient-top"><span class="ingredient-eng">Gut Reset</span><span class="ingredient-mg">Digestion</span></div>
-                <h3>પાચન અને આંતરડાની સફાઈ</h3>
-              </div>
-              <p>ગેસ, કબજિયાત, અપચો અને પેટનું ભારેપણું દૂર કરવામાં મદદરૂપ</p>
-            </div>
-
-            <div class="ingredient-card">
-              <div>
-                <div class="ingredient-top"><span class="ingredient-eng">Metabolism</span><span class="ingredient-mg">Weight Control</span></div>
-                <h3>મેટાબોલિઝમ સપોર્ટ</h3>
-              </div>
-              <p>ક્રેવિંગ્સ ઘટાડી કુદરતી રીતે ચરબી અને વજન નિયંત્રણમાં સહાયક</p>
-            </div>
-          </div>
-
         </div>
       </section>
 
@@ -955,6 +936,80 @@
             <p class="order-cod-note">
               પાર્સલ <strong>તમારા ઘરે મળે</strong> ત્યારે જ પેમેન્ટ કરો — <strong>પહેલા એડવાન્સ નહીં</strong>
             </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ⑧ TRUST CERTIFICATES SECTION -->
+      <section class="cert-section">
+        <div class="container">
+          <button
+            type="button"
+            id="certToggleBtn"
+            class="timeline-toggle-btn"
+            aria-expanded="false"
+            aria-controls="certPanel"
+          >
+            <span class="timeline-toggle-label">🏅 ગુણવત્તા અને સુરક્ષાના પ્રમાણ-પત્રો</span>
+            <span class="timeline-toggle-action" data-toggle-badge>4 પ્રમાણ-પત્ર જુઓ</span>
+          </button>
+
+          <div id="certPanel" class="cert-collapsible" hidden>
+            <div class="sec-head">
+              <p class="sec-kicker">🏅 પ્રમાણ-પત્ર</p>
+              <h2 class="sec-title">ગુણવત્તા અને સુરક્ષાની <span>સંપૂર્ણ ખાતરી</span></h2>
+              <p class="sec-sub">સંપૂર્ણ રીતે Certified અને Trusted — તમારા સ્વાસ્થ્ય માટે એકદમ Safe</p>
+            </div>
+
+            <div class="cert-grid">
+              <div class="cert-card">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="45" fill="#ecfdf5" stroke="#134e2a" stroke-width="3" />
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#15803d" stroke-width="1.5" stroke-dasharray="4 3" />
+                  <text x="50" y="34" text-anchor="middle" fill="#134e2a" font-size="9" font-weight="800">CERTIFIED</text>
+                  <text x="50" y="55" text-anchor="middle" fill="#15803d" font-size="20" font-weight="900">GMP</text>
+                  <text x="50" y="72" text-anchor="middle" fill="#134e2a" font-size="8" font-weight="700">QUALITY ASSURED</text>
+                </svg>
+                <div class="cert-name">GMP Certified</div>
+                <div class="cert-desc">Good Manufacturing Practice</div>
+              </div>
+
+              <div class="cert-card">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="45" fill="#fefce8" stroke="#ca8a04" stroke-width="3" />
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#eab308" stroke-width="1.5" />
+                  <text x="50" y="34" text-anchor="middle" fill="#854d0e" font-size="8.5" font-weight="800">STANDARD</text>
+                  <text x="50" y="55" text-anchor="middle" fill="#134e2a" font-size="20" font-weight="900">ISO</text>
+                  <text x="50" y="72" text-anchor="middle" fill="#854d0e" font-size="7.5" font-weight="700">CERTIFIED QUALITY</text>
+                </svg>
+                <div class="cert-name">ISO Certified</div>
+                <div class="cert-desc">International Quality Standard</div>
+              </div>
+
+              <div class="cert-card">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="45" fill="#fff7ed" stroke="#ea580c" stroke-width="3" />
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#15803d" stroke-width="1.5" />
+                  <text x="50" y="45" text-anchor="middle" fill="#ea580c" font-size="19" font-weight="900">fssai</text>
+                  <path d="M26 53h48" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" />
+                  <text x="50" y="67" text-anchor="middle" fill="#14532d" font-size="8" font-weight="800">FOOD SAFETY</text>
+                  <text x="50" y="78" text-anchor="middle" fill="#7c2d12" font-size="7.5" font-weight="700">10725997000339</text>
+                </svg>
+                <div class="cert-name">FSSAI Licensed</div>
+                <div class="cert-desc tabular-nums">Lic. No: 10725997000339</div>
+              </div>
+
+              <div class="cert-card">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="45" fill="#f0fdf4" stroke="#15803d" stroke-width="3" />
+                  <rect x="34" y="25" width="32" height="32" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="3" />
+                  <circle cx="50" cy="41" r="9" fill="#15803d" />
+                  <text x="50" y="76" text-anchor="middle" fill="#14532d" font-size="8.5" font-weight="900">100% VEG</text>
+                </svg>
+                <div class="cert-name">100% Vegetarian</div>
+                <div class="cert-desc">Pure Herbal · Product of Bharat</div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1236,11 +1291,11 @@
 
             <div class="faq-item">
               <button type="button" class="faq-btn" aria-expanded="false">
-                <span>આ પાવડરનો સ્વાદ કેવો છે? શું કડક ડાયેટ જરૂરી છે?</span>
+                <span>શું આ પાવડર સાથે કડક ડાયેટ કરવી જરૂરી છે?</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer">
-                <strong>Natural Flavoured (Saunf)</strong> હોવાથી વરિયાળી જેવો સરળ અને તાજગીભર્યો સ્વાદ છે. કોઈ કડક ડાયેટ કે ભૂખ્યા રહેવાની જરૂર નથી — ઘરનું સાદું ભોજન લો, પાવડર કુદરતી રીતે પાચન અને ક્રેવિંગ્સ કંટ્રોલ કરવામાં મદદ કરશે.
+                <strong>બિલકુલ નહીં!</strong> કોઈ કડક ડાયેટ કે ભૂખ્યા રહેવાની જરૂર નથી — ઘરનું સાદું ભોજન લો, આ આયુર્વેદિક પાવડર કુદરતી રીતે બોડી ડિટોક્સ, પાચન અને ક્રેવિંગ્સ કંટ્રોલ કરવામાં મદદ કરશે.
               </div>
             </div>
           </div>
@@ -1275,5 +1330,6 @@
     </button>
 
     <script type="module" src="./script.js"></script>
+    <script type="module" src="./src/studio3d.js"></script>
   </body>
 </html>
