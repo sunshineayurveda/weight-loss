@@ -153,6 +153,59 @@ textarea {
   color: var(--brand-gold);
 }
 
+@keyframes brandTitleShimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.studio3d-brand-title {
+  display: inline-block;
+  position: relative;
+  margin: 0 auto;
+  padding-bottom: 8px;
+  font-size: clamp(1.38rem, 4.4vw, 2.05rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  background: linear-gradient(
+    90deg,
+    #facc15 0%,
+    #fef08a 28%,
+    #ffffff 48%,
+    #fde047 68%,
+    #eab308 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(250, 204, 21, 0.35));
+  animation: brandTitleShimmer 4.5s linear infinite;
+}
+
+.studio3d-brand-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 68%;
+  height: 3px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #facc15, #fef08a, #facc15, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio3d-brand-title {
+    animation: none;
+    background-position: center;
+  }
+}
+
 .sec-sub {
   font-size: 0.86rem;
   color: var(--brand-text-muted);
@@ -609,7 +662,7 @@ textarea {
   width: 142px;
 }
 
-.media-slider-block--reels-sm .media-track {
+.media-slider-block--reels-sm:not([data-loop-reset]) .media-track {
   justify-content: safe center;
 }
 
@@ -1500,7 +1553,9 @@ textarea {
 
 .order-intro {
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(21, 128, 61, 0.14);
 }
 
 .order-claim {
@@ -1663,11 +1718,11 @@ textarea {
 }
 
 .order-intro h3 {
-  font-size: 1.16rem;
+  font-size: 1.2rem;
   font-weight: 800;
   color: var(--brand-dark);
-  line-height: 1.3;
-  margin-bottom: 2px;
+  line-height: 1.32;
+  margin: 0 0 4px;
 }
 
 .order-intro h3 span {
@@ -1684,22 +1739,24 @@ textarea {
 }
 
 .order-prod-box {
-  max-width: 215px;
   width: 100%;
+  max-width: 100%;
   margin: 0 auto 14px;
-  padding: 6px;
+  padding: 0;
   border-radius: 14px;
+  overflow: hidden;
   background: #ffffff;
-  border: 1px solid var(--brand-border);
-  box-shadow: 0 2px 8px rgba(19, 78, 42, 0.06);
+  border: 1.5px solid rgba(21, 128, 61, 0.25);
+  box-shadow: 0 6px 18px rgba(19, 78, 42, 0.14);
 }
 
 .order-prod-box img {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  border-radius: 10px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0;
 }
 
 .offer-label {
@@ -2403,35 +2460,36 @@ textarea.form-input {
   .order-card {
     padding: 20px 22px;
     display: grid;
-    grid-template-columns: 230px 1fr;
+    grid-template-columns: 1.15fr 1fr;
     column-gap: 22px;
+    row-gap: 14px;
     align-items: center;
   }
 
   .order-intro {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 1;
-    margin-bottom: 10px;
+    margin-bottom: 0;
   }
 
   .order-prod-box {
     grid-column: 1;
     grid-row: 2;
-    max-width: 220px;
+    max-width: 100%;
     width: 100%;
-    margin: 0 auto;
+    margin: 0;
   }
 
   #orderLeadForm,
   #orderReceiptCard {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 2;
   }
 
   .order-cod-note {
     grid-column: 1 / -1;
     grid-row: 3;
-    margin-top: 12px;
+    margin-top: 2px;
   }
 }
 
