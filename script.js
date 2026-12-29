@@ -879,41 +879,44 @@ document.addEventListener('DOMContentLoaded', () => {
     revealTargets.forEach((el) => revealIo.observe(el));
   }
 
-  // 11. Looping 2-Hour Offer Countdown Timer
-  const offerLoopTimer = document.getElementById('offerLoopTimer');
-  if (offerLoopTimer) {
+  // 11. Looping 2-Hour Offer Countdown Timers
+  const offerTimers = document.querySelectorAll('.offer-loop-timer, [data-offer-timer], #offerLoopTimer');
+  if (offerTimers.length > 0) {
     const TWO_HOURS_SEC = 2 * 60 * 60;
     let timerInterval = null;
 
     const pad = (n) => (n < 10 ? `0${n}` : `${n}`);
 
-    const renderOfferTimer = () => {
+    const renderOfferTimers = () => {
       const elapsedSec = Math.floor(Date.now() / 1000) % TWO_HOURS_SEC;
       const remaining = TWO_HOURS_SEC - elapsedSec;
       const hrs = Math.floor(remaining / 3600);
       const mins = Math.floor((remaining % 3600) / 60);
       const secs = remaining % 60;
-      offerLoopTimer.textContent = `⏳ ${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+      const timeStr = `⏳ ${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+      offerTimers.forEach((el) => {
+        el.textContent = timeStr;
+      });
     };
 
-    const startOfferTimer = () => {
+    const startOfferTimers = () => {
       if (timerInterval !== null) return;
-      renderOfferTimer();
-      timerInterval = window.setInterval(renderOfferTimer, 1000);
+      renderOfferTimers();
+      timerInterval = window.setInterval(renderOfferTimers, 1000);
     };
 
-    const stopOfferTimer = () => {
+    const stopOfferTimers = () => {
       if (timerInterval === null) return;
       window.clearInterval(timerInterval);
       timerInterval = null;
     };
 
-    startOfferTimer();
+    startOfferTimers();
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
-        stopOfferTimer();
+        stopOfferTimers();
       } else {
-        startOfferTimer();
+        startOfferTimers();
       }
     });
   }
