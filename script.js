@@ -626,12 +626,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const orderModalTriggers = document.querySelectorAll('[data-open-order-modal], #openOrderModalBtn');
   let lastModalTrigger = openOrderModalBtn;
+  let isOrderModalOpen = false;
+  let hasModalHistoryEntry = false;
+  let closeModalTimeoutId = null;
+
+  if (window.history && window.history.state && window.history.state.__sunshineOrderModal) {
+    try {
+      const cleanState = { ...window.history.state };
+      delete cleanState.__sunshineOrderModal;
+      window.history.replaceState(cleanState, '', window.location.href);
+    } catch {
+      // Ignore history restrictions
+    }
+  }
 
   const openOrderModal = (e) => {
-    if (!orderModalOverlay) return;
+    if (!orderModalOverlay || isOrderModalOpen) return;
     if (e && e.currentTarget instanceof HTMLElement) {
       lastModalTrigger = e.currentTarget;
     }
+    if (closeModalTimeoutId !== null) {
+      window.clearTimeout(closeModalTimeoutId);
+      closeModalTimeoutId = null;
+    }
+
+    isOrderModalOpen = true;
+    if (window.history && typeof window.history.pushState === 'function' && !hasModalHistoryEntry) {
+      try {
+        window.history.pushState(
+          { ...(window.history.state || {}), __sunshineOrderModal: true },
+          '',
+          window.location.href
+        );
+        hasModalHistoryEntry = true;
+      } catch {
+        // Ignore history restrictions
+      }
+    }
+
     orderModalOverlay.removeAttribute('hidden');
     document.body.classList.add('modal-open');
     requestAnimationFrame(() => {
@@ -644,11 +676,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const closeOrderModal = () => {
-    if (!orderModalOverlay) return;
+  const closeOrderModal = (fromPopState = false) => {
+    if (!orderModalOverlay || !isOrderModalOpen) return;
+    isOrderModalOpen = false;
+
+    if (!fromPopState && hasModalHistoryEntry && window.history && typeof window.history.back === 'function') {
+      hasModalHistoryEntry = false;
+      try {
+        window.history.back();
+      } catch {
+        // Ignore history restrictions
+      }
+    } else if (fromPopState) {
+      hasModalHistoryEntry = false;
+    }
+
     orderModalOverlay.classList.remove('is-open');
     document.body.classList.remove('modal-open');
-    window.setTimeout(() => {
+    closeModalTimeoutId = window.setTimeout(() => {
+      closeModalTimeoutId = null;
       if (!orderModalOverlay.classList.contains('is-open')) {
         orderModalOverlay.setAttribute('hidden', '');
       }
@@ -656,19 +702,27 @@ document.addEventListener('DOMContentLoaded', () => {
     (lastModalTrigger || openOrderModalBtn)?.focus({ preventScroll: true });
   };
 
+  window.addEventListener('popstate', () => {
+    if (isOrderModalOpen) {
+      closeOrderModal(true);
+    } else {
+      hasModalHistoryEntry = false;
+    }
+  });
+
   orderModalTriggers.forEach((btn) => {
     btn.addEventListener('click', openOrderModal);
   });
   if (closeOrderModalBtn) {
-    closeOrderModalBtn.addEventListener('click', closeOrderModal);
+    closeOrderModalBtn.addEventListener('click', () => closeOrderModal(false));
   }
   if (orderModalOverlay) {
     orderModalOverlay.addEventListener('click', (e) => {
-      if (e.target === orderModalOverlay) closeOrderModal();
+      if (e.target === orderModalOverlay) closeOrderModal(false);
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !orderModalOverlay.hasAttribute('hidden')) {
-        closeOrderModal();
+      if (e.key === 'Escape' && isOrderModalOpen) {
+        closeOrderModal(false);
       }
     });
   }
