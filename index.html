@@ -160,14 +160,16 @@
             <p class="studio3d-benefit-desc" id="benefitPanelDesc">
               આંતરડા અને શરીરમાં જમા થયેલા ટોક્સિન્સને કુદરતી રીતે બહાર કાઢી શરીરને અંદરથી હળવું અને શુદ્ધ રાખે છે.
             </p>
-            <div class="studio3d-benefit-foot">
-              <div class="studio3d-offer-group">
-                <span class="studio3d-offer-tag">🔥 Today's Offer</span>
-                <span class="studio3d-offer-timer tabular-nums offer-loop-timer" id="offerLoopTimer" data-offer-timer role="timer" aria-label="ઓફર સમય બાકી">⏳ 01:59:59</span>
-              </div>
-              <button type="button" class="studio3d-benefit-cta" data-scroll-order>
-                ઓર્ડર કરો — <del class="studio3d-cta-old tabular-nums">₹1499</del>
-                <span class="studio3d-cta-new tabular-nums">₹1199</span>
+            <div class="today-offer-box-wrap today-offer-box-wrap--panel">
+              <button
+                type="button"
+                class="today-offer-red-box today-offer-red-box--panel"
+                data-open-order-modal
+                aria-haspopup="dialog"
+                aria-controls="orderModalOverlay"
+                aria-label="TODAY LIVE OFFER"
+              >
+                <span class="today-offer-title">TODAY LIVE OFFER</span>
               </button>
             </div>
           </article>
@@ -283,7 +285,13 @@
             </div>
           </div>
           <div class="inline-order-cta-wrap">
-            <button type="button" class="inline-order-cta" data-scroll-order>
+            <button
+              type="button"
+              class="inline-order-cta"
+              data-open-order-modal
+              aria-haspopup="dialog"
+              aria-controls="orderModalOverlay"
+            >
               🛒 Order Now
             </button>
           </div>
@@ -1316,7 +1324,14 @@
     </div>
 
     <!-- STICKY FLOATING ORDER CTA -->
-    <button type="button" id="stickyCta" class="sticky-cta" data-scroll-order>
+    <button
+      type="button"
+      id="stickyCta"
+      class="sticky-cta"
+      data-open-order-modal
+      aria-haspopup="dialog"
+      aria-controls="orderModalOverlay"
+    >
       🛒 Order Now
     </button>
 

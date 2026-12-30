@@ -3084,87 +3084,18 @@ body.modal-open {
   margin: 0 0 10px;
 }
 
-.studio3d-benefit-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 12px;
+.today-offer-box-wrap--panel {
+  max-width: 100%;
+  margin: 12px 0 0;
 }
 
-.studio3d-offer-group {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
+.today-offer-red-box--panel {
+  padding: 12px 18px;
+  border-radius: 12px;
 }
 
-.studio3d-offer-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 11px;
-  border-radius: 8px;
-  background: rgba(250, 204, 21, 0.16);
-  border: 1px solid rgba(250, 204, 21, 0.6);
-  color: #fde047;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  box-shadow: 0 2px 10px rgba(234, 179, 8, 0.18);
-}
-
-.studio3d-offer-timer {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: rgba(220, 38, 38, 0.2);
-  border: 1px solid rgba(248, 113, 113, 0.65);
-  color: #fef08a;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-
-.studio3d-benefit-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 18px;
-  border-radius: 10px;
-  border: none;
-  background: linear-gradient(135deg, #facc15, #eab308);
-  color: #0b2f19;
-  font-size: 0.86rem;
-  font-weight: 800;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: transform 0.16s ease, filter 0.16s ease;
-}
-
-.studio3d-cta-old {
-  font-size: 0.8em;
-  font-weight: 700;
-  color: #452700;
-  opacity: 0.76;
-  text-decoration: line-through;
-  text-decoration-thickness: 1.8px;
-}
-
-.studio3d-cta-new {
-  font-size: 1.06em;
-  font-weight: 900;
-  color: #052e16;
-}
-
-.studio3d-benefit-cta:hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
+.today-offer-red-box--panel .today-offer-title {
+  font-size: clamp(1.06rem, 3.8vw, 1.42rem);
 }
 
 .product-features--grid {
