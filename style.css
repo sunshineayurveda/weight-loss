@@ -2101,7 +2101,7 @@ body.modal-open {
 }
 
 .order-modal-offer-tag {
-  font-size: clamp(0.78rem, 3.8vw, 1.08rem);
+  font-size: clamp(0.76rem, 3.6vw, 1.05rem);
   font-weight: 900;
   color: #ffffff;
   letter-spacing: 0.03em;
@@ -2117,23 +2117,38 @@ body.modal-open {
   color: #ffffff;
   white-space: nowrap;
   flex-shrink: 0;
+  line-height: 1.05;
 }
 
 .order-modal-offer-price del {
-  font-size: clamp(0.78rem, 3.4vw, 1.02rem);
+  position: relative;
+  display: inline-block;
+  font-size: clamp(0.94rem, 4.1vw, 1.24rem);
   font-weight: 800;
   color: #ffffff;
   opacity: 1;
-  text-decoration: line-through;
-  text-decoration-thickness: 2px;
-  text-decoration-color: #ffffff;
+  text-decoration: none;
+}
+
+.order-modal-offer-price del::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 52%;
+  height: 2.5px;
+  background: #0f172a;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(255, 255, 255, 0.35);
+  transform: translateY(-50%) rotate(-8deg);
+  pointer-events: none;
 }
 
 .order-modal-offer-price strong {
-  font-size: clamp(1.02rem, 4.5vw, 1.36rem);
+  font-size: clamp(1.24rem, 5.5vw, 1.68rem);
   font-weight: 900;
   color: #fef08a;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
 }
 
 @media (prefers-reduced-motion: reduce) {
