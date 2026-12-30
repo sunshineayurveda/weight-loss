@@ -1546,146 +1546,126 @@ textarea {
   margin-bottom: 8px;
 }
 
-/* ===== Form News-Ticker & Centered Timer Banner ===== */
-.order-news-banner {
+/* ===== Highlighted Clickable Red "Today Offer" Box ===== */
+.today-offer-box-wrap {
   max-width: 780px;
-  margin: 0 auto 16px;
-  background: linear-gradient(135deg, #092c17, #061e10);
-  border: 2px solid rgba(234, 179, 8, 0.45);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 4px 18px rgba(11, 47, 25, 0.2);
+  margin: 0 auto 18px;
 }
 
-.order-news-ticker-row {
-  display: flex;
-  align-items: center;
-  background: #082413;
-  border-bottom: 1px solid rgba(234, 179, 8, 0.25);
-  overflow: hidden;
-  position: relative;
-}
-
-.order-news-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: linear-gradient(90deg, #dc2626, #b91c1c);
-  color: #ffffff;
-  font-size: 0.76rem;
-  font-weight: 900;
-  padding: 8px 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  flex-shrink: 0;
-  box-shadow: 3px 0 10px rgba(0, 0, 0, 0.35);
-  z-index: 2;
-}
-
-.order-news-viewport {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000000 14px, #000000 calc(100% - 14px), transparent);
-  mask-image: linear-gradient(to right, transparent, #000000 14px, #000000 calc(100% - 14px), transparent);
-}
-
-@keyframes orderNewsScroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
+@keyframes todayOfferPulse {
+  0%,
   100% {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -2px, 0) scale(1.022);
   }
 }
 
-.order-news-marquee {
-  display: flex;
-  flex: 0 0 auto;
-  width: max-content;
-  animation: orderNewsScroll 24s linear infinite;
-  will-change: transform;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+@keyframes todayOfferShine {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-22deg);
+  }
+  42%,
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+  }
 }
 
-.order-news-group {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  gap: 18px;
-  padding: 0 18px 0 0;
-  margin: 0;
+@keyframes todayOfferGlow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.015);
+  }
 }
 
-.order-news-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #fef08a;
-  font-size: 0.86rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.order-news-highlight {
-  display: inline-block;
-  background: #fde047;
-  color: #0b2f19;
-  padding: 1px 7px;
-  border-radius: 5px;
-  font-weight: 900;
-  font-size: 0.8rem;
-  box-shadow: 0 0 8px rgba(250, 204, 21, 0.4);
-}
-
-.order-news-sep {
-  color: rgba(250, 204, 21, 0.6);
-  font-size: 0.8rem;
-}
-
-.order-news-timer-center {
-  padding: 9px 14px;
+.today-offer-red-box {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  background: rgba(10, 36, 19, 0.95);
-  text-align: center;
-}
-
-.order-news-timer-label {
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: #fde047;
-  letter-spacing: 0.02em;
-}
-
-.order-news-timer-val {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 12px;
-  border-radius: 8px;
-  background: rgba(220, 38, 38, 0.25);
-  border: 1.5px solid rgba(248, 113, 113, 0.75);
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: 16px;
+  border: 2.5px solid #fde047;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 48%, #991b1b 100%);
   color: #ffffff;
-  font-size: 0.92rem;
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(220, 38, 38, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  animation: todayOfferPulse 2.4s ease-in-out infinite;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.today-offer-red-box::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 18px;
+  border: 2px solid rgba(253, 224, 71, 0.65);
+  pointer-events: none;
+  animation: todayOfferGlow 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.today-offer-red-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: todayOfferShine 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .today-offer-red-box:hover {
+    filter: brightness(1.06);
+  }
+}
+
+.today-offer-red-box:active {
+  transform: scale(0.985);
+}
+
+.today-offer-red-box:focus-visible {
+  outline: 3px solid #fde047;
+  outline-offset: 3px;
+}
+
+.today-offer-title {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1.38rem, 4.4vw, 1.85rem);
   font-weight: 900;
   letter-spacing: 0.04em;
-  box-shadow: 0 2px 10px rgba(220, 38, 38, 0.3);
-  white-space: nowrap;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  line-height: 1.15;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .order-news-marquee {
+  .today-offer-red-box,
+  .today-offer-red-box::before,
+  .today-offer-red-box::after {
     animation: none;
-    width: 100%;
-  }
-  .order-news-group[aria-hidden="true"] {
-    display: none;
   }
 }
 
@@ -2025,12 +2005,19 @@ body.modal-open {
   border-bottom: 1px solid rgba(234, 179, 8, 0.35);
 }
 
+.order-modal-head > div {
+  min-width: 0;
+  flex: 1;
+}
+
 .order-modal-head h3 {
   margin: 0;
-  font-size: 1.04rem;
+  font-size: clamp(0.72rem, 3.55vw, 1rem);
   font-weight: 800;
   color: #fde047;
   line-height: 1.25;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .order-modal-sub {
@@ -2066,63 +2053,96 @@ body.modal-open {
 }
 
 .order-modal-offer-bar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 10px;
-  padding: 10px 12px;
+  padding: 10px 14px;
   margin-bottom: 12px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #0b331b, #072111);
-  border: 1.5px solid rgba(250, 204, 21, 0.55);
-  box-shadow: 0 4px 12px rgba(11, 47, 25, 0.16);
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 52%, #991b1b 100%);
+  border: 2px solid #fde047;
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+  animation: todayOfferPulse 2.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.order-modal-offer-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: todayOfferShine 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
 }
 
 .order-modal-offer-left {
+  position: relative;
+  z-index: 1;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  flex-wrap: nowrap;
+  gap: 8px;
 }
 
 .order-modal-offer-tag {
-  font-size: 0.74rem;
-  font-weight: 800;
-  color: #fde047;
-  letter-spacing: 0.02em;
+  font-size: clamp(0.8rem, 3.3vw, 0.94rem);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
 }
 
 .order-modal-offer-price {
-  font-size: 0.92rem;
-  color: rgba(255, 255, 255, 0.85);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(127, 29, 29, 0.58);
+  border: 1.5px solid rgba(254, 240, 138, 0.65);
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .order-modal-offer-price del {
-  font-size: 0.8rem;
-  opacity: 0.75;
-  margin-right: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffffff;
+  opacity: 1;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #ffffff;
 }
 
 .order-modal-offer-price strong {
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   font-weight: 900;
-  color: #ffffff;
+  color: #fef08a;
 }
 
-.order-modal-timer {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: rgba(220, 38, 38, 0.28);
-  border: 1px solid rgba(248, 113, 113, 0.75);
-  color: #fef08a;
-  font-size: 0.84rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
+@media (prefers-reduced-motion: reduce) {
+  .order-modal-offer-bar,
+  .order-modal-offer-bar::after {
+    animation: none;
+  }
 }
 
 .order-cod-note {
@@ -3184,7 +3204,9 @@ body.modal-open {
 }
 
 .is-offscreen .top-bar-marquee,
-.is-offscreen .order-news-marquee,
+.is-offscreen .today-offer-red-box,
+.is-offscreen .today-offer-red-box::before,
+.is-offscreen .today-offer-red-box::after,
 .is-offscreen .btn-gold {
   animation-play-state: paused !important;
 }

@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Pause CSS ticker / pulse animations when offscreen so background sections use zero GPU/CPU
   if ('IntersectionObserver' in window) {
     const offscreenTargets = document.querySelectorAll(
-      '.top-bar, .order-news-banner, .conseq-section, .urgency-section'
+      '.top-bar, .today-offer-box-wrap, .conseq-section, .urgency-section'
     );
     if (offscreenTargets.length > 0) {
       const animIo = new IntersectionObserver(
@@ -624,8 +624,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const receiptCard = document.getElementById('orderReceiptCard');
   const resetOrderBtn = document.getElementById('resetOrderBtn');
 
-  const openOrderModal = () => {
+  const orderModalTriggers = document.querySelectorAll('[data-open-order-modal], #openOrderModalBtn');
+  let lastModalTrigger = openOrderModalBtn;
+
+  const openOrderModal = (e) => {
     if (!orderModalOverlay) return;
+    if (e && e.currentTarget instanceof HTMLElement) {
+      lastModalTrigger = e.currentTarget;
+    }
     orderModalOverlay.removeAttribute('hidden');
     document.body.classList.add('modal-open');
     requestAnimationFrame(() => {
@@ -647,12 +653,12 @@ document.addEventListener('DOMContentLoaded', () => {
         orderModalOverlay.setAttribute('hidden', '');
       }
     }, 200);
-    openOrderModalBtn?.focus({ preventScroll: true });
+    (lastModalTrigger || openOrderModalBtn)?.focus({ preventScroll: true });
   };
 
-  if (openOrderModalBtn) {
-    openOrderModalBtn.addEventListener('click', openOrderModal);
-  }
+  orderModalTriggers.forEach((btn) => {
+    btn.addEventListener('click', openOrderModal);
+  });
   if (closeOrderModalBtn) {
     closeOrderModalBtn.addEventListener('click', closeOrderModal);
   }

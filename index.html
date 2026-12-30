@@ -596,35 +596,18 @@
       <!-- ④ HIGH CONVERTING LEAD FORM SECTION -->
       <section class="order-section" id="order-form">
         <div class="container-narrow">
-          <!-- News-Style Auto-Scrolling Offer Banner with Centered Timer -->
-          <div class="order-news-banner" aria-label="લાઈવ ઓફર">
-            <div class="order-news-ticker-row">
-              <span class="order-news-badge">📢 લાઈવ ઓફર</span>
-              <div class="order-news-viewport">
-                <div class="order-news-marquee">
-                  <div class="order-news-group">
-                    <span class="order-news-item">🔥 <strong class="order-news-highlight">35% OFF છૂટ</strong> આજના દિવસની ખાસ ઓફર!</span>
-                    <span class="order-news-sep">✦</span>
-                    <span class="order-news-item">🎉 Sunshine Ayushuddhi Detox Powder માત્ર <strong class="order-news-highlight">₹1199</strong> માં</span>
-                    <span class="order-news-sep">✦</span>
-                    <span class="order-news-item">🚚 Free All India Delivery + Cash on Delivery</span>
-                    <span class="order-news-sep">✦</span>
-                  </div>
-                  <div class="order-news-group" aria-hidden="true">
-                    <span class="order-news-item">🔥 <strong class="order-news-highlight">35% OFF છૂટ</strong> આજના દિવસની ખાસ ઓફર!</span>
-                    <span class="order-news-sep">✦</span>
-                    <span class="order-news-item">🎉 Sunshine Ayushuddhi Detox Powder માત્ર <strong class="order-news-highlight">₹1199</strong> માં</span>
-                    <span class="order-news-sep">✦</span>
-                    <span class="order-news-item">🚚 Free All India Delivery + Cash on Delivery</span>
-                    <span class="order-news-sep">✦</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="order-news-timer-center">
-              <span class="order-news-timer-label">⏰ ઓફર સમાપ્ત થવામાં બાકી સમય:</span>
-              <span class="order-news-timer-val offer-loop-timer tabular-nums" data-offer-timer role="timer" aria-label="ઓફર સમય બાકી">⏳ 01:59:59</span>
-            </div>
+          <!-- Highlighted Clickable Red "Today Offer" Box -->
+          <div class="today-offer-box-wrap">
+            <button
+              type="button"
+              class="today-offer-red-box"
+              data-open-order-modal
+              aria-haspopup="dialog"
+              aria-controls="orderModalOverlay"
+              aria-label="Today Offer"
+            >
+              <span class="today-offer-title">Today Offer</span>
+            </button>
           </div>
 
           <div class="order-card order-card--showcase">
@@ -1231,12 +1214,11 @@
         </div>
 
         <div class="order-modal-body">
-          <div class="order-modal-offer-bar" aria-label="આજની ખાસ ઓફર અને સમય">
+          <div class="order-modal-offer-bar" aria-label="આજની ખાસ ઓફર">
             <div class="order-modal-offer-left">
-              <span class="order-modal-offer-tag">🔥 Today's Offer • 35% OFF</span>
+              <span class="order-modal-offer-tag">🔥 Today's Offer</span>
               <span class="order-modal-offer-price tabular-nums"><del>₹1499</del> <strong>₹1199</strong></span>
             </div>
-            <span class="order-modal-timer offer-loop-timer tabular-nums" data-offer-timer role="timer" aria-label="ઓફર સમય બાકી">⏳ 01:59:59</span>
           </div>
 
           <!-- Order Confirmation Receipt (shown on valid submit) -->
