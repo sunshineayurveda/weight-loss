@@ -162,12 +162,8 @@ textarea {
   font-weight: 900;
   letter-spacing: 0.02em;
   line-height: 1.2;
-  color: #fde047;
-  background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 2px 14px rgba(250, 204, 21, 0.22);
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.25), 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
 .studio3d-brand-title::after {
