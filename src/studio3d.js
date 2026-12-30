@@ -15,7 +15,7 @@ const BENEFIT_HOTSPOTS = [
     guLabel: 'બોડી ડિટોક્સ',
     title: 'સંપૂર્ણ બોડી ડિટોક્સ',
     desc: 'આંતરડા અને શરીરમાં જમા થયેલા ટોક્સિન્સને કુદરતી રીતે બહાર કાઢી શરીરને અંદરથી હળવું અને શુદ્ધ રાખે છે.',
-    metric: '100% Natural Reset',
+    metric: 'Pure Natural Reset',
     targetRotY: 0.0,
     targetElev: 0.08,
     accentHex: '#22c55e',
@@ -281,7 +281,7 @@ function createLabelTexture(maxAnisotropy) {
     ctx.fillStyle = '#e8f3ea';
     ctx.font = '700 14px system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('GMP • ISO • 100% VEG', xStart + width / 2, 480);
+    ctx.fillText('GMP • ISO • PURE VEG', xStart + width / 2, 480);
     ctx.restore();
   };
 
@@ -293,14 +293,14 @@ function createLabelTexture(maxAnisotropy) {
     '• All-Day Natural Energy',
     '• No Chemicals Added',
     '',
-    '100% Pure Herbal Blend',
+    'Pure Herbal Blend',
     'Product of Bharat',
   ]);
 
   drawSideInfo(leftEdge + frontW + 10, w - (leftEdge + frontW + 10), 'QUALITY & CARE', [
     '• FSSAI Lic: 10725997000339',
     '• GMP & ISO Certified',
-    '• 100% Vegetarian',
+    '• Pure Vegetarian',
     '• No Preservatives',
     '• No Artificial Colour',
     '• Store in Cool, Dry Place',
@@ -624,7 +624,7 @@ function initStudio3D() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.35));
   renderer.setSize(width, height);
   renderer.shadowMap.enabled = false;
   canvasHost.appendChild(renderer.domElement);
@@ -642,9 +642,11 @@ function initStudio3D() {
   renderer.domElement.addEventListener('webglcontextlost', handleContextLost, false);
   renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored, false);
 
-  // Studio IBL via RoomEnvironment (zero external assets)
+  // Studio IBL via RoomEnvironment (zero external assets, immediately disposed after bake)
   const pmremGenerator = new THREE.PMREMGenerator(renderer);
-  const envRT = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
+  const roomEnv = new RoomEnvironment();
+  const envRT = pmremGenerator.fromScene(roomEnv, 0.04);
+  roomEnv.dispose();
   scene.environment = envRT.texture;
   pmremGenerator.dispose();
 
@@ -971,10 +973,28 @@ function initStudio3D() {
 }
 
 const scheduleInitStudio3D = () => {
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(initStudio3D, { timeout: 300 });
+  const rootEl = document.getElementById('studio3dRoot');
+  const startIdle = () => {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(initStudio3D, { timeout: 250 });
+    } else {
+      window.setTimeout(initStudio3D, 32);
+    }
+  };
+
+  if (rootEl && 'IntersectionObserver' in window) {
+    const bootIo = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          bootIo.disconnect();
+          startIdle();
+        }
+      },
+      { rootMargin: '280px 0px' }
+    );
+    bootIo.observe(rootEl);
   } else {
-    window.setTimeout(initStudio3D, 40);
+    startIdle();
   }
 };
 

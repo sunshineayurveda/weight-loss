@@ -3,43 +3,6 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 0. Branded Fast Preloader (non-blocking, quick fade with 450ms failsafe)
-  const preloader = document.getElementById('pagePreloader');
-  const preloaderBar = document.getElementById('preloaderBar');
-  if (preloader) {
-    let preloaderDone = false;
-
-    const setProgress = (pct) => {
-      if (preloaderBar) preloaderBar.style.width = `${pct}%`;
-    };
-
-    const hidePreloader = () => {
-      if (preloaderDone) return;
-      preloaderDone = true;
-      setProgress(100);
-      document.body.classList.remove('is-preloading');
-      preloader.classList.add('is-hidden');
-      window.setTimeout(() => {
-        preloader.style.display = 'none';
-      }, 260);
-    };
-
-    document.body.classList.remove('is-preloading');
-    setProgress(65);
-    const isDesktop = window.matchMedia && window.matchMedia('(min-width: 768px)').matches;
-    const criticalImg = document.querySelector(
-      isDesktop ? '.hero-desktop-media img' : '.hero-mobile-img'
-    );
-
-    if (criticalImg && !criticalImg.complete) {
-      criticalImg.addEventListener('load', hidePreloader, { once: true });
-      criticalImg.addEventListener('error', hidePreloader, { once: true });
-      window.setTimeout(hidePreloader, 450);
-    } else {
-      hidePreloader();
-    }
-  }
-
   const ORDER_STORAGE_KEY = 'sunshine_ayushuddhi_last_order';
   const OFFER_PRICE = 1199;
 
@@ -57,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 2. Smooth Scroll to Order Form + Sticky CTA Visibility
+  // 2. Smooth Scroll to Order Section + Zero-Layout-Thrash Sticky CTA Visibility
   const orderSection = document.getElementById('order-form');
   const stickyCta = document.getElementById('stickyCta');
 
@@ -69,16 +32,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  const updateStickyVisibility = () => {
-    if (!orderSection || !stickyCta) return;
-    const rect = orderSection.getBoundingClientRect();
-    const isVisible = rect.top < window.innerHeight && rect.bottom >= 0;
-    stickyCta.classList.toggle('is-hidden', isVisible);
-  };
+  if (orderSection && stickyCta && 'IntersectionObserver' in window) {
+    const stickyIo = new IntersectionObserver(
+      (entries) => {
+        const isVisible = Boolean(entries[0]?.isIntersecting);
+        stickyCta.classList.toggle('is-hidden', isVisible);
+      },
+      { threshold: 0.01 }
+    );
+    stickyIo.observe(orderSection);
+  }
 
-  updateStickyVisibility();
-  window.addEventListener('scroll', updateStickyVisibility, { passive: true });
-  window.addEventListener('resize', updateStickyVisibility);
+  // Pause CSS ticker / pulse animations when offscreen so background sections use zero GPU/CPU
+  if ('IntersectionObserver' in window) {
+    const offscreenTargets = document.querySelectorAll(
+      '.top-bar, .order-news-banner, .conseq-section, .urgency-section'
+    );
+    if (offscreenTargets.length > 0) {
+      const animIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+          });
+        },
+        { rootMargin: '80px 0px' }
+      );
+      offscreenTargets.forEach((el) => animIo.observe(el));
+    }
+  }
 
   // 3. Auto-Scroll Image & Video Sliders (5 items duplicated for seamless loop)
   document.querySelectorAll('[data-media-slider]').forEach((sliderRoot) => {
@@ -226,6 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!noClone || loopReset) {
       let scrollAcc = track.scrollLeft;
+      let userScrolled = false;
       let isInViewport = true;
       let cachedStepWidth = 0;
       let cachedMaxScroll = 0;
@@ -243,6 +225,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if ('ResizeObserver' in window) {
         new ResizeObserver(measureTrack).observe(track);
       }
+
+      track.addEventListener(
+        'pointerdown',
+        () => {
+          userScrolled = true;
+        },
+        { passive: true }
+      );
 
       const startSliderLoop = () => {
         if (rafId !== null || !isInViewport || document.hidden) return;
@@ -265,8 +255,9 @@ document.addEventListener('DOMContentLoaded', () => {
         lastTime = now;
 
         if (!prefersReduced && !isHoveredOrTouched && !isManuallyPaused && activeVideoCard === null) {
-          if (Math.abs(track.scrollLeft - Math.round(scrollAcc)) > 3) {
+          if (userScrolled) {
             scrollAcc = track.scrollLeft;
+            userScrolled = false;
           }
           scrollAcc += 42 * dt;
           if (loopReset) {
@@ -285,8 +276,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             track.scrollLeft = scrollAcc;
           }
-        } else {
-          scrollAcc = track.scrollLeft;
         }
         rafId = requestAnimationFrame(stepAutoScroll);
       };
@@ -611,12 +600,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 5000);
   }
 
-  // 5. Gujarati Order Form Validation & Confirmation Receipt
+  // 5. Order & Doctor Appointment Popup Modal + Form Validation & WhatsApp Integration
   const MSG_PHONE_EMPTY = '⚠️ કૃપા કરીને તમારો મોબાઈલ નંબર લખો.';
   const MSG_PHONE_SHORT = '⚠️ મોબાઈલ નંબર અધૂરો છે. કૃપા કરીને પૂરો નંબર લખો.';
   const MSG_PHONE_INVALID = '⚠️ કૃપા કરીને સાચો મોબાઈલ નંબર લખો.';
   const MSG_NAME_EMPTY = '⚠️ કૃપા કરીને તમારું પૂરું નામ લખો.';
   const MSG_ADDRESS_EMPTY = '⚠️ કૃપા કરીને પૂરું સરનામું અને પિનકોડ લખો.';
+  const MSG_APPT_DETAILS_EMPTY = '⚠️ કૃપા કરીને તમારું શહેર અને સ્વાસ્થ્ય સમસ્યાની ટૂંકી વિગત લખો.';
+
+  const orderModalOverlay = document.getElementById('orderModalOverlay');
+  const openOrderModalBtn = document.getElementById('openOrderModalBtn');
+  const closeOrderModalBtn = document.getElementById('closeOrderModalBtn');
+  const serviceTypeSelect = document.getElementById('serviceTypeSelect');
+  const addressFieldLabel = document.getElementById('addressFieldLabel');
+  const orderSubmitBtnText = document.getElementById('orderSubmitBtnText');
 
   const orderForm = document.getElementById('orderLeadForm');
   const nameInput = document.getElementById('nameInput');
@@ -626,6 +623,73 @@ document.addEventListener('DOMContentLoaded', () => {
   const phoneErrorEl = document.getElementById('phoneErrorMsg');
   const receiptCard = document.getElementById('orderReceiptCard');
   const resetOrderBtn = document.getElementById('resetOrderBtn');
+
+  const openOrderModal = () => {
+    if (!orderModalOverlay) return;
+    orderModalOverlay.removeAttribute('hidden');
+    document.body.classList.add('modal-open');
+    requestAnimationFrame(() => {
+      orderModalOverlay.classList.add('is-open');
+    });
+    if (serviceTypeSelect && orderForm && orderForm.style.display !== 'none') {
+      serviceTypeSelect.focus({ preventScroll: true });
+    } else if (closeOrderModalBtn) {
+      closeOrderModalBtn.focus({ preventScroll: true });
+    }
+  };
+
+  const closeOrderModal = () => {
+    if (!orderModalOverlay) return;
+    orderModalOverlay.classList.remove('is-open');
+    document.body.classList.remove('modal-open');
+    window.setTimeout(() => {
+      if (!orderModalOverlay.classList.contains('is-open')) {
+        orderModalOverlay.setAttribute('hidden', '');
+      }
+    }, 200);
+    openOrderModalBtn?.focus({ preventScroll: true });
+  };
+
+  if (openOrderModalBtn) {
+    openOrderModalBtn.addEventListener('click', openOrderModal);
+  }
+  if (closeOrderModalBtn) {
+    closeOrderModalBtn.addEventListener('click', closeOrderModal);
+  }
+  if (orderModalOverlay) {
+    orderModalOverlay.addEventListener('click', (e) => {
+      if (e.target === orderModalOverlay) closeOrderModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !orderModalOverlay.hasAttribute('hidden')) {
+        closeOrderModal();
+      }
+    });
+  }
+
+  const syncServiceTypeFields = () => {
+    const isAppointment = serviceTypeSelect?.value === 'appointment';
+    if (addressFieldLabel) {
+      addressFieldLabel.textContent = isAppointment
+        ? 'શહેર અને સમસ્યાની વિગત (City & Health Concern)'
+        : 'પૂરું સરનામું (Full Address with pincode)';
+    }
+    if (addressInput) {
+      addressInput.placeholder = isAppointment
+        ? 'તમારું શહેર અને વજન / સ્વાસ્થ્ય અંગે ટૂંકી વિગત લખો'
+        : 'ઘર નંબર, સોસાયટી, શહેર, પિનકોડ';
+    }
+    if (orderSubmitBtnText) {
+      orderSubmitBtnText.textContent = isAppointment
+        ? 'WhatsApp પર અપોઇન્ટમેન્ટ બુક કરો!'
+        : 'WhatsApp પર ઓર્ડર કરો!';
+    }
+  };
+
+  if (serviceTypeSelect) {
+    serviceTypeSelect.addEventListener('change', syncServiceTypeFields);
+    syncServiceTypeFields();
+  }
 
   const normalizePhoneDigits = (value) => {
     let d = String(value || '').replace(/\D/g, '');
@@ -652,20 +716,65 @@ document.addEventListener('DOMContentLoaded', () => {
   const whatsappOrderLink = document.getElementById('whatsappOrderLink');
 
   const buildWhatsAppOrderUrl = (receipt) => {
-    const lines = [
-      '🌿 *નવો ઓર્ડર — Sunshine Ayushuddhi Detox Powder*',
-      `ઓર્ડર નંબર: ${receipt.orderId}`,
-      'પ્રોડક્ટ: Ayushuddhi Detox Powder (200 g)',
-      `રકમ: ₹${receipt.amount} (Cash on Delivery)`,
-      `નામ: ${receipt.name}`,
-      `મોબાઈલ નંબર: ${receipt.phone}`,
-      `સરનામું: ${receipt.address}`,
-    ];
+    const isAppointment = receipt.serviceType === 'appointment';
+    const lines = isAppointment
+      ? [
+          '👩‍⚕️ *નવી ડૉક્ટર અપોઇન્ટમેન્ટ — Sunshine Ayurveda*',
+          `રેફરન્સ નંબર: ${receipt.orderId}`,
+          'પસંદગી: ડૉક્ટર સાથે અપોઇન્ટમેન્ટ / પરામર્શ (Dr. Chandrika)',
+          `નામ: ${receipt.name}`,
+          `મોબાઈલ નંબર: ${receipt.phone}`,
+          `શહેર અને વિગત: ${receipt.address}`,
+        ]
+      : [
+          '🌿 *નવો ઓર્ડર — Sunshine Ayushuddhi Detox Powder*',
+          `ઓર્ડર નંબર: ${receipt.orderId}`,
+          'પ્રોડક્ટ: Ayushuddhi Detox Powder (200 g)',
+          `રકમ: ₹${receipt.amount} (Cash on Delivery)`,
+          `નામ: ${receipt.name}`,
+          `મોબાઈલ નંબર: ${receipt.phone}`,
+          `સરનામું: ${receipt.address}`,
+        ];
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
   };
 
   const showReceipt = (receipt) => {
     if (!receiptCard || !orderForm) return;
+    const isAppointment = receipt.serviceType === 'appointment';
+    const recHeading = document.getElementById('recHeading');
+    const recSub = document.getElementById('recSub');
+    const recServiceType = document.getElementById('recServiceType');
+    const recAddressLabel = document.getElementById('recAddressLabel');
+    const recAmountRow = document.getElementById('recAmountRow');
+    const whatsappLinkText = document.getElementById('whatsappLinkText');
+
+    if (recHeading) {
+      recHeading.textContent = isAppointment
+        ? 'તમારી અપોઇન્ટમેન્ટ વિનંતી નોંધાઈ ગઈ છે!'
+        : 'તમારો ઓર્ડર નોંધાઈ ગયો છે!';
+    }
+    if (recSub) {
+      recSub.textContent = isAppointment
+        ? 'અપોઇન્ટમેન્ટ કન્ફર્મ કરવા નીચેના બટનથી WhatsApp (+91 88665 40365) પર મેસેજ Send કરો.'
+        : 'ઓર્ડર કન્ફર્મ કરવા નીચેના બટનથી WhatsApp (+91 88665 40365) પર મેસેજ Send કરો.';
+    }
+    if (recServiceType) {
+      recServiceType.textContent = isAppointment
+        ? 'ડૉક્ટર સાથે અપોઇન્ટમેન્ટ / પરામર્શ'
+        : 'Ayushuddhi Detox Powder (200 g)';
+    }
+    if (recAddressLabel) {
+      recAddressLabel.textContent = isAppointment ? 'શહેર / વિગત:' : 'સરનામું:';
+    }
+    if (recAmountRow) {
+      recAmountRow.style.display = isAppointment ? 'none' : 'flex';
+    }
+    if (whatsappLinkText) {
+      whatsappLinkText.textContent = isAppointment
+        ? 'WhatsApp પર અપોઇન્ટમેન્ટ મોકલો'
+        : 'WhatsApp પર ઓર્ડર મોકલો';
+    }
+
     document.getElementById('recOrderId').textContent = receipt.orderId;
     document.getElementById('recName').textContent = receipt.name;
     document.getElementById('recPhone').textContent = receipt.phone;
@@ -718,6 +827,7 @@ document.addEventListener('DOMContentLoaded', () => {
         phoneErrorEl.textContent = '';
       }
 
+      const serviceType = serviceTypeSelect?.value === 'appointment' ? 'appointment' : 'product';
       const trimmedName = (nameInput?.value || '').trim();
       const trimmedAddress = (addressInput?.value || '').trim();
       const phoneCheck = validateIndianMobile(normalizePhoneDigits(phoneInput?.value || ''));
@@ -748,7 +858,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!trimmedAddress) {
         if (bannerEl) {
-          bannerEl.textContent = MSG_ADDRESS_EMPTY;
+          bannerEl.textContent = serviceType === 'appointment' ? MSG_APPT_DETAILS_EMPTY : MSG_ADDRESS_EMPTY;
           bannerEl.classList.add('is-visible');
         }
         addressInput?.focus();
@@ -757,6 +867,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const receipt = {
         orderId: `SS-${Math.floor(100000 + Math.random() * 900000)}`,
+        serviceType,
         name: trimmedName,
         phone: phoneCheck.digits,
         address: trimmedAddress,
@@ -786,6 +897,7 @@ document.addEventListener('DOMContentLoaded', () => {
       receiptCard.classList.remove('is-visible');
       orderForm.style.display = 'flex';
       orderForm.reset();
+      syncServiceTypeFields();
     });
   }
 

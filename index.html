@@ -18,47 +18,37 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+Gujarati:wght@500;600;700;800&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+Gujarati:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <link rel="preload" as="image" href="./assets/aistudio/file_00000000d5e89206b5b426098cfc14b6_96355691.jpg" media="(max-width: 767px)" fetchpriority="high" />
     <link rel="preload" as="image" href="./assets/aistudio/WhatsApp_Image_2026-12-23_at_3.51.56_PM_400fee7f.jpeg" media="(min-width: 768px)" fetchpriority="high" />
     <link rel="stylesheet" href="./style.css" />
   </head>
-  <body class="is-preloading">
-    <!-- Branded Fast Preloader Overlay -->
-    <div id="pagePreloader" class="page-preloader" role="status" aria-live="polite" aria-label="પેજ લોડ થઈ રહ્યું છે">
-      <div class="preloader-card">
-        <div class="preloader-ring-wrap" aria-hidden="true">
-          <div class="preloader-ring"></div>
-          <svg class="preloader-leaf" width="34" height="34" viewBox="0 0 64 64" fill="none">
-            <path d="M52 12C31 12 16 25 14 48c23-2 36-17 38-36Z" fill="#eab308" />
-            <path d="M14 48c8-11 19-21 33-31" stroke="#134e2a" stroke-width="3.2" stroke-linecap="round" />
-            <circle cx="14" cy="48" r="3" fill="#134e2a" />
-          </svg>
-        </div>
-        <p class="preloader-title">Sunshine Ayushuddhi</p>
-        <p class="preloader-sub">Reset your body, naturally™</p>
-        <div class="preloader-bar-track" aria-hidden="true">
-          <div id="preloaderBar" class="preloader-bar-fill"></div>
-        </div>
-      </div>
-    </div>
+  <body>
     <main>
       <!-- ① TOP URGENCY ANNOUNCEMENT TICKER -->
       <div class="top-bar" aria-label="Announcements">
         <div class="top-bar-marquee">
           <div class="top-bar-group">
             <span class="top-bar-item">🚚 <strong class="top-bar-badge">All India Delivery</strong> Available</span>
-            <span class="top-bar-item">🔥 <strong class="top-bar-badge top-bar-badge--offer">Up to 45% OFF</strong> Discount Offer</span>
+            <span class="top-bar-item">🔥 <strong class="top-bar-badge top-bar-badge--offer">Up to 35% OFF</strong> Discount Offer</span>
             <span class="top-bar-item">🚚 <strong class="top-bar-badge">All India Delivery</strong> Available</span>
-            <span class="top-bar-item">🔥 <strong class="top-bar-badge top-bar-badge--offer">Up to 45% OFF</strong> Discount Offer</span>
+            <span class="top-bar-item">🔥 <strong class="top-bar-badge top-bar-badge--offer">Up to 35% OFF</strong> Discount Offer</span>
           </div>
           <div class="top-bar-group" aria-hidden="true">
             <span class="top-bar-item">🚚 <strong class="top-bar-badge">All India Delivery</strong> Available</span>
-            <span class="top-bar-item">🔥 <strong class="top-bar-badge top-bar-badge--offer">Up to 45% OFF</strong> Discount Offer</span>
+            <span class="top-bar-item">🔥 <strong class="top-bar-badge top-bar-badge--offer">Up to 35% OFF</strong> Discount Offer</span>
             <span class="top-bar-item">🚚 <strong class="top-bar-badge">All India Delivery</strong> Available</span>
-            <span class="top-bar-item">🔥 <strong class="top-bar-badge top-bar-badge--offer">Up to 45% OFF</strong> Discount Offer</span>
+            <span class="top-bar-item">🔥 <strong class="top-bar-badge top-bar-badge--offer">Up to 35% OFF</strong> Discount Offer</span>
           </div>
         </div>
       </div>
@@ -146,6 +136,7 @@
                 alt="Ayushuddhi Detox Powder - Improves Digestion, Liver Support, Detoxification, Better Skin, Weight Management, Increases Energy, Blood Purification, Boosts Metabolism"
                 data-fallback="Sunshine Ayushuddhi Detox Powder"
                 loading="lazy"
+                decoding="async"
                 referrerpolicy="no-referrer"
               />
             </div>
@@ -161,7 +152,7 @@
           <article class="studio3d-benefit-panel" id="benefitDetailPanel" aria-live="polite" hidden>
             <div class="studio3d-benefit-head">
               <div>
-                <p class="studio3d-benefit-meta" id="benefitPanelMeta">100% Natural Reset</p>
+                <p class="studio3d-benefit-meta" id="benefitPanelMeta">Pure Natural Reset</p>
                 <h3 id="benefitPanelTitle">સંપૂર્ણ બોડી ડિટોક્સ</h3>
               </div>
               <button type="button" class="studio3d-benefit-close" id="benefitPanelClose" aria-label="વિગત બંધ કરો">×</button>
@@ -182,7 +173,7 @@
           </article>
 
           <ul class="product-features product-features--grid" data-reveal>
-            <li><span class="product-feat-icon" aria-hidden="true">🌿</span><span>Natural Formula — 100% શુદ્ધ આયુર્વેદિક ડિટોક્સ પાવડર (Net Weight: 200 g)</span></li>
+            <li><span class="product-feat-icon" aria-hidden="true">🌿</span><span>Natural Formula — શુદ્ધ આયુર્વેદિક ડિટોક્સ પાવડર (Net Weight: 200 g)</span></li>
             <li><span class="product-feat-icon" aria-hidden="true">🧪</span><span>Chemical Free — No Added Artificial Colour • No Preservatives</span></li>
             <li><span class="product-feat-icon" aria-hidden="true">🌱</span><span>શરીરના ટોક્સિન્સ દૂર કરી કુદરતી રીતે એનર્જી અને સ્ફૂર્તિ વધારે</span></li>
             <li><span class="product-feat-icon" aria-hidden="true">⏳</span><span>મેટાબોલિઝમ સુધારે, પેટ સાફ રાખે અને ભૂખ-ક્રેવિંગ્સ (Cravings) કંટ્રોલ કરે</span></li>
@@ -636,9 +627,9 @@
             </div>
           </div>
 
-          <div class="order-card">
+          <div class="order-card order-card--showcase">
             <div class="order-intro">
-              <h3>તમારી વિગત ભરો <span>અમે ઓર્ડરની માહિતી માટે કોલ કરીશું</span></h3>
+              <h3>આજે જ Sunshine Ayushuddhi Detox Powder ઓર્ડર કરો</h3>
               <p class="order-sub-note">કેશ ઓન ડિલિવરી · કોઈ એડવાન્સ પેમેન્ટ નથી</p>
             </div>
 
@@ -648,87 +639,20 @@
                 alt="Sunshine Ayushuddhi Detox Powder — Today Offer ₹1499 થી ₹1199"
                 data-fallback="Sunshine Ayushuddhi Detox Powder — Today Offer ₹1199"
                 loading="lazy"
+                decoding="async"
                 referrerpolicy="no-referrer"
               />
             </div>
 
-            <!-- Order Confirmation Receipt (shown on valid submit) -->
-            <div id="orderReceiptCard" class="order-receipt-card">
-              <svg class="receipt-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="m9 12 2 2 4-4"></path>
-              </svg>
-              <h4>તમારો ઓર્ડર નોંધાઈ ગયો છે!</h4>
-              <p class="receipt-sub">ઓર્ડર કન્ફર્મ કરવા નીચેના બટનથી WhatsApp (+91 88665 40365) પર મેસેજ Send કરો.</p>
-              <div class="receipt-details">
-                <div class="receipt-row"><span>ઓર્ડર નંબર:</span><strong id="recOrderId" class="tabular-nums"></strong></div>
-                <div class="receipt-row"><span>પ્રોડક્ટ:</span><strong>Ayushuddhi Detox Powder (200 g)</strong></div>
-                <div class="receipt-row"><span>નામ:</span><strong id="recName"></strong></div>
-                <div class="receipt-row"><span>મોબાઈલ નંબર:</span><strong id="recPhone" class="tabular-nums"></strong></div>
-                <div class="receipt-row"><span>સરનામું:</span><strong id="recAddress"></strong></div>
-                <div class="receipt-row receipt-row--total"><span>કુલ રકમ (Cash on Delivery):</span><strong id="recAmount" class="tabular-nums">₹1199</strong></div>
-              </div>
-              <a
-                id="whatsappOrderLink"
-                href="https://wa.me/918866540365"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-whatsapp-order"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.78 14.02c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z" />
-                </svg>
-                WhatsApp પર ઓર્ડર મોકલો
-              </a>
-              <button type="button" id="resetOrderBtn" class="btn-reset-order">નવો ઓર્ડર અથવા વિગત બદલવા અહીં ક્લિક કરો</button>
-            </div>
-
-            <form id="orderLeadForm" class="order-form" novalidate autocomplete="off">
-              <div id="formAlertBanner" class="form-alert-banner" role="alert"></div>
-
-              <div class="form-group">
-                <label for="nameInput">પૂરું નામ (Full Name)</label>
-                <input
-                  id="nameInput"
-                  type="text"
-                  name="name"
-                  placeholder="તમારું આખું નામ લખો"
-                  autocapitalize="words"
-                  required
-                  class="form-input"
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="phoneInput">મોબાઈલ નંબર</label>
-                <input
-                  id="phoneInput"
-                  type="tel"
-                  name="phonenumber"
-                  placeholder="મોબાઈલ નંબર લખો"
-                  inputmode="tel"
-                  maxlength="13"
-                  required
-                  aria-describedby="phoneErrorMsg"
-                  class="form-input tabular-nums"
-                />
-                <p id="phoneErrorMsg" class="field-error-msg" role="alert"></p>
-              </div>
-
-              <div class="form-group">
-                <label for="addressInput">પૂરું સરનામું (Full Address with pincode)</label>
-                <textarea
-                  id="addressInput"
-                  name="address"
-                  placeholder="ઘર નંબર, સોસાયટી, શહેર, પિનકોડ"
-                  rows="2"
-                  required
-                  class="form-input"
-                ></textarea>
-              </div>
-
-              <button type="submit" class="btn-submit-order">🛒 WhatsApp પર ઓર્ડર કરો!</button>
-            </form>
+            <button
+              type="button"
+              id="openOrderModalBtn"
+              class="btn-submit-order btn-open-order-modal"
+              aria-haspopup="dialog"
+              aria-controls="orderModalOverlay"
+            >
+              🛒 હમણાં જ ઓર્ડર કરો!
+            </button>
 
             <p class="order-cod-note">
               પાર્સલ <strong>તમારા ઘરે મળે</strong> ત્યારે જ પેમેન્ટ કરો — <strong>પહેલા એડવાન્સ નહીં</strong>
@@ -825,7 +749,7 @@
             <div class="ingredients-grid">
               <div class="ingredient-card">
                 <div>
-                  <div class="ingredient-top"><span class="ingredient-eng">Natural Formula</span><span class="ingredient-mg">100% Pure</span></div>
+                  <div class="ingredient-top"><span class="ingredient-eng">Natural Formula</span><span class="ingredient-mg">Pure Herbal</span></div>
                   <h3>શુદ્ધ કુદરતી જડીબુટ્ટીઓ</h3>
                 </div>
                 <p>શુદ્ધ હર્બલ ડિટોક્સ મિશ્રણ જે શરીરને અંદરથી સ્વચ્છ અને હળવું રાખે છે</p>
@@ -1162,9 +1086,9 @@
                   <circle cx="50" cy="50" r="45" fill="#f0fdf4" stroke="#15803d" stroke-width="3" />
                   <rect x="34" y="25" width="32" height="32" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="3" />
                   <circle cx="50" cy="41" r="9" fill="#15803d" />
-                  <text x="50" y="76" text-anchor="middle" fill="#14532d" font-size="8.5" font-weight="900">100% VEG</text>
+                  <text x="50" y="76" text-anchor="middle" fill="#14532d" font-size="8.5" font-weight="900">PURE VEG</text>
                 </svg>
-                <div class="cert-name">100% Vegetarian</div>
+                <div class="cert-name">Pure Vegetarian</div>
                 <div class="cert-desc">Pure Herbal · Product of Bharat</div>
               </div>
             </div>
@@ -1188,7 +1112,7 @@
                 <span class="faq-plus" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer">
-                <strong>હા! આ 100% Natural Formula અને Chemical Free</strong> ડિટોક્સ પાવડર છે, જે આંતરડાની સફાઈ કરીને ધીમા મેટાબોલિઝમ અને જિદ્દી ચરબી પર સીધું કામ કરે છે.
+                <strong>હા! આ Natural Formula અને Chemical Free</strong> ડિટોક્સ પાવડર છે, જે આંતરડાની સફાઈ કરીને ધીમા મેટાબોલિઝમ અને જિદ્દી ચરબી પર સીધું કામ કરે છે.
               </div>
             </div>
 
@@ -1238,7 +1162,7 @@
                 <span class="faq-plus" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer">
-                <strong>બિલકુલ નહીં!</strong> 100% કેશ ઓન ડિલિવરી — પાર્સલ હાથમાં મળે, ત્યારે જ <strong>₹1199</strong> ચૂકવવાના (M.R.P ₹2199/- પર ₹1000 બચત). કોઈ એડવાન્સ પેમેન્ટ નથી!
+                <strong>બિલકુલ નહીં!</strong> કેશ ઓન ડિલિવરી — પાર્સલ હાથમાં મળે, ત્યારે જ <strong>₹1199</strong> ચૂકવવાના (M.R.P ₹2199/- પર ₹1000 બચત). કોઈ એડવાન્સ પેમેન્ટ નથી!
               </div>
             </div>
 
@@ -1274,12 +1198,140 @@
           </a>
           <div class="urgency-trust tabular-nums">
             <span>🚚 Cash on Delivery</span>
-            <span>🔒 100% Safe</span>
-            <span>🌿 100% આયુર્વેદિક</span>
+            <span>🔒 Safe &amp; Trusted</span>
+            <span>🌿 શુદ્ધ આયુર્વેદિક</span>
           </div>
         </div>
       </section>
     </main>
+
+    <!-- ORDER & APPOINTMENT POPUP MODAL -->
+    <div
+      id="orderModalOverlay"
+      class="order-modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="orderModalTitle"
+      hidden
+    >
+      <div class="order-modal-dialog">
+        <div class="order-modal-head">
+          <div>
+            <h3 id="orderModalTitle">🌿 Sunshine Ayushuddhi Detox Powder</h3>
+            <p class="order-modal-sub">તમારી વિગત ભરી સીધું WhatsApp પર ઓર્ડર મોકલો</p>
+          </div>
+          <button
+            type="button"
+            id="closeOrderModalBtn"
+            class="order-modal-close"
+            aria-label="ફોર્મ બંધ કરો"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="order-modal-body">
+          <div class="order-modal-offer-bar" aria-label="આજની ખાસ ઓફર અને સમય">
+            <div class="order-modal-offer-left">
+              <span class="order-modal-offer-tag">🔥 Today's Offer • 35% OFF</span>
+              <span class="order-modal-offer-price tabular-nums"><del>₹1499</del> <strong>₹1199</strong></span>
+            </div>
+            <span class="order-modal-timer offer-loop-timer tabular-nums" data-offer-timer role="timer" aria-label="ઓફર સમય બાકી">⏳ 01:59:59</span>
+          </div>
+
+          <!-- Order Confirmation Receipt (shown on valid submit) -->
+          <div id="orderReceiptCard" class="order-receipt-card">
+            <svg class="receipt-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <h4 id="recHeading">તમારો ઓર્ડર નોંધાઈ ગયો છે!</h4>
+            <p id="recSub" class="receipt-sub">ઓર્ડર કન્ફર્મ કરવા નીચેના બટનથી WhatsApp (+91 88665 40365) પર મેસેજ Send કરો.</p>
+            <div class="receipt-details">
+              <div class="receipt-row"><span>રેફરન્સ નંબર:</span><strong id="recOrderId" class="tabular-nums"></strong></div>
+              <div class="receipt-row"><span>પસંદગી:</span><strong id="recServiceType">Ayushuddhi Detox Powder (200 g)</strong></div>
+              <div class="receipt-row"><span>નામ:</span><strong id="recName"></strong></div>
+              <div class="receipt-row"><span>મોબાઈલ નંબર:</span><strong id="recPhone" class="tabular-nums"></strong></div>
+              <div class="receipt-row"><span id="recAddressLabel">સરનામું:</span><strong id="recAddress"></strong></div>
+              <div class="receipt-row receipt-row--total" id="recAmountRow"><span>કુલ રકમ (Cash on Delivery):</span><strong id="recAmount" class="tabular-nums">₹1199</strong></div>
+            </div>
+            <a
+              id="whatsappOrderLink"
+              href="https://wa.me/918866540365"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-whatsapp-order"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.78 14.02c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z" />
+              </svg>
+              <span id="whatsappLinkText">WhatsApp પર ઓર્ડર મોકલો</span>
+            </a>
+            <button type="button" id="resetOrderBtn" class="btn-reset-order">નવો ઓર્ડર અથવા વિગત બદલવા અહીં ક્લિક કરો</button>
+          </div>
+
+          <form id="orderLeadForm" class="order-form" novalidate autocomplete="off">
+            <div id="formAlertBanner" class="form-alert-banner" role="alert"></div>
+
+            <div class="form-group">
+              <label for="serviceTypeSelect">શું બુક કરવું છે? (પસંદ કરો)</label>
+              <select id="serviceTypeSelect" name="serviceType" class="form-input form-select">
+                <option value="product">🛒 પ્રોડક્ટ ઓર્ડર — Ayushuddhi Detox Powder (₹1199)</option>
+                <option value="appointment">👩‍⚕️ ડૉક્ટર સાથે અપોઇન્ટમેન્ટ / પરામર્શ</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="nameInput">પૂરું નામ (Full Name)</label>
+              <input
+                id="nameInput"
+                type="text"
+                name="name"
+                placeholder="તમારું આખું નામ લખો"
+                autocapitalize="words"
+                required
+                class="form-input"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="phoneInput">મોબાઈલ નંબર</label>
+              <input
+                id="phoneInput"
+                type="tel"
+                name="phonenumber"
+                placeholder="મોબાઈલ નંબર લખો"
+                inputmode="tel"
+                maxlength="13"
+                required
+                aria-describedby="phoneErrorMsg"
+                class="form-input tabular-nums"
+              />
+              <p id="phoneErrorMsg" class="field-error-msg" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="addressInput" id="addressFieldLabel">પૂરું સરનામું (Full Address with pincode)</label>
+              <textarea
+                id="addressInput"
+                name="address"
+                placeholder="ઘર નંબર, સોસાયટી, શહેર, પિનકોડ"
+                rows="2"
+                required
+                class="form-input"
+              ></textarea>
+            </div>
+
+            <button type="submit" id="orderSubmitBtn" class="btn-submit-order btn-whatsapp-submit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.78 14.02c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z" />
+              </svg>
+              <span id="orderSubmitBtnText">WhatsApp પર ઓર્ડર કરો!</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
 
     <!-- STICKY FLOATING ORDER CTA -->
     <button type="button" id="stickyCta" class="sticky-cta" data-scroll-order>
