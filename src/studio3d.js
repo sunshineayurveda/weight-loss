@@ -99,221 +99,642 @@ function detectSoftwareWebGL() {
   }
 }
 
-function createLabelTexture(maxAnisotropy) {
-  const w = 1024;
-  const h = 512;
+function drawMortarIcon(ctx, cx, cy, r) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = '#eff2ed';
+  ctx.fill();
+  ctx.lineWidth = 3.2;
+  ctx.strokeStyle = '#1b3f20';
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, r - 6, 0, Math.PI * 2);
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  // Stylized mortar bowl
+  ctx.strokeStyle = '#1b3f20';
+  ctx.fillStyle = '#1b3f20';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.arc(cx, cy + 4, r * 0.42, 0.08 * Math.PI, 0.92 * Math.PI);
+  ctx.closePath();
+  ctx.stroke();
+
+  // Rim line
+  ctx.beginPath();
+  ctx.moveTo(cx - r * 0.46, cy + 5);
+  ctx.lineTo(cx + r * 0.46, cy + 5);
+  ctx.stroke();
+
+  // Base foot
+  ctx.beginPath();
+  ctx.roundRect(cx - r * 0.2, cy + r * 0.48, r * 0.4, 4, 2);
+  ctx.fill();
+
+  // Pestle stick angled right
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(cx + 2, cy + 4);
+  ctx.lineTo(cx + r * 0.34, cy - r * 0.46);
+  ctx.stroke();
+
+  // Small herbal leaves popping up
+  ctx.fillStyle = '#24582a';
+  ctx.beginPath();
+  ctx.ellipse(cx - 8, cy - 8, 7, 3.6, -0.75, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(cx - 1, cy - 13, 6.5, 3.2, -1.25, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawFlaskIcon(ctx, cx, cy, r) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = '#eff2ed';
+  ctx.fill();
+  ctx.lineWidth = 3.2;
+  ctx.strokeStyle = '#1b3f20';
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, r - 6, 0, Math.PI * 2);
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  // Erlenmeyer flask outline
+  ctx.strokeStyle = '#1b3f20';
+  ctx.lineWidth = 2.4;
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(cx - 5, cy - 14);
+  ctx.lineTo(cx - 5, cy - 4);
+  ctx.lineTo(cx - 14, cy + 13);
+  ctx.lineTo(cx + 14, cy + 13);
+  ctx.lineTo(cx + 5, cy - 4);
+  ctx.lineTo(cx + 5, cy - 14);
+  ctx.closePath();
+  ctx.stroke();
+
+  // Rim
+  ctx.beginPath();
+  ctx.moveTo(cx - 8, cy - 14);
+  ctx.lineTo(cx + 8, cy - 14);
+  ctx.stroke();
+
+  // Tiny leaf inside flask
+  ctx.fillStyle = '#1b3f20';
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + 6, 5.5, 3.2, -0.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawFssaiBadge(ctx, cx, cy, rx, ry, licNo) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = '#1f261f';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.fillStyle = '#1f261f';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = 'italic 800 17px Georgia, serif';
+  ctx.fillText('fssai', cx, cy - 6);
+
+  ctx.font = '700 10.5px system-ui, sans-serif';
+  ctx.fillText(licNo, cx, cy + 10);
+  ctx.restore();
+}
+
+function drawHerbalMedallion(ctx, medX, medY, medR, imgEl) {
+  ctx.save();
+
+  // Clip circle inside the double ring border
+  ctx.beginPath();
+  ctx.arc(medX, medY, medR - 3, 0, Math.PI * 2);
+  ctx.clip();
+
+  if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+    // Slightly overscan cropped real herbal platter so only photo fills interior
+    const drawSize = medR * 2.12;
+    ctx.drawImage(imgEl, medX - drawSize / 2, medY - drawSize / 2, drawSize, drawSize);
+  } else {
+    // Clean temporary fill while local image decodes (~5ms)
+    const g = ctx.createRadialGradient(medX - 18, medY - 18, 12, medX, medY, medR);
+    g.addColorStop(0, '#f3ebd8');
+    g.addColorStop(0.55, '#9f7b4c');
+    g.addColorStop(1, '#3d2817');
+    ctx.fillStyle = g;
+    ctx.fillRect(medX - medR, medY - medR, medR * 2, medR * 2);
+  }
+  ctx.restore();
+
+  // Crisp inner forest-green ring + outer golden-amber ring matching real sticker
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(medX, medY, medR - 2, 0, Math.PI * 2);
+  ctx.lineWidth = 4.5;
+  ctx.strokeStyle = '#1b4020';
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(medX, medY, medR + 2.5, 0, Math.PI * 2);
+  ctx.lineWidth = 4.2;
+  ctx.strokeStyle = '#d4902b';
+  ctx.stroke();
+  ctx.restore();
+}
+
+function createLabelTexture(maxAnisotropy, onImageReady) {
+  // High-res 2048x580 canvas mapped across 307° sticker arc (~3.53:1 ratio)
+  const w = 2048;
+  const h = 580;
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d');
 
-  // Crisp off-white studio label stock
-  ctx.fillStyle = '#f8fbf7';
+  // Authentic warm off-white matte-satin label stock
+  ctx.fillStyle = '#eceee8';
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle horizontal fiber sheen
+  // Extremely subtle paper grain vertical tone
   const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-  bgGrad.addColorStop(0, 'rgba(255,255,255,0.8)');
-  bgGrad.addColorStop(0.5, 'rgba(232,243,234,0.28)');
-  bgGrad.addColorStop(1, 'rgba(220,235,223,0.45)');
+  bgGrad.addColorStop(0, 'rgba(255,255,255,0.28)');
+  bgGrad.addColorStop(0.5, 'rgba(240,242,235,0.0)');
+  bgGrad.addColorStop(1, 'rgba(205,210,198,0.28)');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, w, h);
 
-  // Helper to paint a clean front brand label panel at center X
-  const frontCx = w * 0.5;
-  const frontW = 470;
-  const leftEdge = frontCx - frontW / 2;
+  // Subtle physical sticker edge outlines (left & right meet the bare white plastic gap)
+  ctx.fillStyle = 'rgba(0,0,0,0.08)';
+  ctx.fillRect(0, 0, 2, h);
+  ctx.fillRect(w - 2, 0, 2, h);
 
-  // Deep forest green top header banner
-  ctx.fillStyle = '#134e2a';
-  ctx.fillRect(leftEdge, 14, frontW, 92);
-
-  // Curved gold accent wave under banner
-  ctx.beginPath();
-  ctx.moveTo(leftEdge, 102);
-  ctx.quadraticCurveTo(frontCx, 76, leftEdge + frontW, 102);
-  ctx.lineTo(leftEdge + frontW, 118);
-  ctx.quadraticCurveTo(frontCx, 92, leftEdge, 118);
-  ctx.closePath();
-  ctx.fillStyle = '#eab308';
-  ctx.fill();
-
-  // Brand name: Sunshine
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '800 50px Georgia, "Times New Roman", serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('Sunshine', frontCx, 54);
-
-  // Thin vertical separators flanking the front label
-  ctx.fillStyle = 'rgba(19, 78, 42, 0.12)';
-  ctx.fillRect(leftEdge - 2, 14, 2, h - 28);
-  ctx.fillRect(leftEdge + frontW, 14, 2, h - 28);
-
-  // Product title: Ayushuddhi Detox Powder
-  ctx.fillStyle = '#134e2a';
-  ctx.font = '800 52px "Noto Sans Gujarati", system-ui, sans-serif';
-  ctx.fillText('Ayushuddhi', frontCx, 174);
-
-  ctx.fillStyle = '#ca8a04';
-  ctx.font = '800 36px "Noto Sans Gujarati", system-ui, sans-serif';
-  ctx.fillText('Detox Powder', frontCx, 224);
-
-  // Tagline pill
-  ctx.fillStyle = '#0f3f22';
-  const tagW = 286;
-  const tagH = 34;
-  const tagX = frontCx - tagW / 2;
-  const tagY = 248;
-  ctx.beginPath();
-  ctx.roundRect(tagX, tagY, tagW, tagH, 17);
-  ctx.fill();
-  ctx.fillStyle = '#f8fafc';
-  ctx.font = '700 17px system-ui, sans-serif';
-  ctx.fillText('Reset your body, naturally™', frontCx, tagY + tagH / 2 + 1);
-
-  // Left circular badges (Natural Formula / Chemical Free)
-  const badgeX = leftEdge + 92;
-  const drawMiniSeal = (cx, cy, stroke, topLine, botLine) => {
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(cx, cy, 29, 0, Math.PI * 2);
-    ctx.fillStyle = '#edf7ef';
-    ctx.fill();
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(cx, cy, 22, 0, Math.PI * 2);
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-
-    // Leaf glyph
-    ctx.fillStyle = '#15803d';
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, 9, 5, -0.65, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = '#14532d';
-    ctx.font = '700 13px system-ui, sans-serif';
-    ctx.fillText(topLine, cx, cy + 40);
-    if (botLine) ctx.fillText(botLine, cx, cy + 54);
-    ctx.restore();
-  };
-
-  drawMiniSeal(badgeX, 326, '#15803d', 'Natural Formula', '');
-  drawMiniSeal(badgeX, 408, '#134e2a', 'Chemical Free', '');
-
-  // Right herbal artwork medallion
-  const medX = frontCx + 68;
-  const medY = 354;
-  const medR = 72;
+  // ------------------------------------------------------------------
+  // PANEL 1: NUTRITION FACTS & INGREDIENTS  (u: 0.000 -> 0.195)
+  // ------------------------------------------------------------------
+  const p1X = 36;
+  const p1W = 324;
   ctx.save();
-  ctx.beginPath();
-  ctx.arc(medX, medY, medR + 4, 0, Math.PI * 2);
-  ctx.fillStyle = '#eab308';
-  ctx.fill();
+  ctx.strokeStyle = '#1f231e';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(p1X, 34, p1W, 304);
 
-  ctx.beginPath();
-  ctx.arc(medX, medY, medR, 0, Math.PI * 2);
-  ctx.clip();
-  const herbGrad = ctx.createRadialGradient(medX - 18, medY - 18, 12, medX, medY, medR);
-  herbGrad.addColorStop(0, '#f5deb3');
-  herbGrad.addColorStop(0.55, '#8b5e34');
-  herbGrad.addColorStop(1, '#3b2412');
-  ctx.fillStyle = herbGrad;
-  ctx.fillRect(medX - medR, medY - medR, medR * 2, medR * 2);
+  ctx.fillStyle = '#141714';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  ctx.font = '800 32px Arial, "Helvetica Neue", sans-serif';
+  ctx.fillText('Nutrition Facts', p1X + 12, 42);
 
-  // Stylized botanical herbs & wooden bowl shapes inside medallion
-  const herbs = [
-    [-28, -22, 16, '#166534'],
-    [16, -34, 15, '#15803d'],
-    [32, -4, 18, '#a16207'],
-    [-6, 22, 24, '#ca8a04'],
-    [-34, 14, 14, '#14532d'],
-    [18, 34, 17, '#713f12'],
-    [0, -4, 20, '#fde047'],
-    [-16, -38, 12, '#22c55e'],
+  ctx.fillRect(p1X + 8, 79, p1W - 16, 2.5);
+  ctx.font = '600 15px Arial, sans-serif';
+  ctx.fillText('20 servings per container', p1X + 12, 87);
+  ctx.fillText('servings size', p1X + 12, 108);
+  ctx.fillText('10gm', p1X + 188, 108);
+
+  ctx.fillRect(p1X + 8, 130, p1W - 16, 1.8);
+  ctx.font = '600 15px Arial, sans-serif';
+  ctx.fillText('Approximate Values Per 100 g', p1X + 12, 138);
+  ctx.fillText('Nutritional Parameters Value', p1X + 12, 159);
+
+  const nutriRows = [
+    ['Energy', '381.89 kcal'],
+    ['Carbohydrates', '60.50 %'],
+    ['Dietary Fibre', '26.12 %'],
+    ['Protein', '20.10 %'],
+    ['Total Sugars', '0.00 %'],
   ];
-  for (const [ox, oy, r, col] of herbs) {
-    ctx.beginPath();
-    ctx.ellipse(medX + ox, medY + oy, r, r * 0.62, (ox + oy) * 0.03, 0, Math.PI * 2);
-    ctx.fillStyle = col;
-    ctx.fill();
+  let ny = 183;
+  ctx.fillRect(p1X + 8, ny - 2, p1W - 16, 1.2);
+  ctx.font = '600 14.5px Arial, sans-serif';
+  for (const [k, v] of nutriRows) {
+    ctx.fillText(k, p1X + 12, ny + 2);
+    ctx.fillText(v, p1X + 188, ny + 2);
+    ny += 21;
+    ctx.fillRect(p1X + 8, ny - 1, p1W - 16, 1);
+  }
+
+  ctx.font = '500 12.2px Arial, sans-serif';
+  const dvLines = [
+    '*Daily % Daily Value (DV) tells you',
+    'how much a nutrient in a serving of',
+    'food contributes to a daily diet. A',
+    'daily intake of 2000 calories a day',
+    'is used for good nutrition advice.',
+  ];
+  let dvy = ny + 8;
+  for (const ln of dvLines) {
+    ctx.fillText(ln, p1X + 12, dvy);
+    dvy += 15;
+  }
+
+  // INGREDIENTS block directly beneath Nutrition Facts table
+  ctx.fillStyle = '#141714';
+  ctx.font = '800 14px Arial, sans-serif';
+  ctx.fillText('INGREDIENTS:', p1X + 6, 354);
+  ctx.font = '500 13.5px Arial, sans-serif';
+  const ingLines = [
+    'Linum usitatissimum, Camellia sinensis,',
+    'Piper nigrum, Curcuma longa, Cinnamomum',
+    'verum, Garcinia cambogia, Acorus calamus,',
+    'Berberis aristata, Plumbago zeylanica,',
+    'Zingiber officinale, Cyperus rotundus,',
+    'Picrorhiza kurrooa, Terminalia chebula,',
+    'Trigonella foenum-graecum, Embelia ribes,',
+    'Trachyspermum ammi, Foeniculum vulgare,',
+    'Cuminum cyminum, Emblica officinalis,',
+    'Boerhavia diffusa.',
+  ];
+  let iy = 374;
+  for (const ln of ingLines) {
+    ctx.fillText(ln, p1X + 6, iy);
+    iy += 17.5;
   }
   ctx.restore();
 
-  // Feature line above footer strip
-  ctx.fillStyle = '#1f2937';
-  ctx.font = '700 13.5px system-ui, sans-serif';
-  ctx.fillText('• No Added Artificial Colour • No Preservatives', frontCx, 444);
+  // ------------------------------------------------------------------
+  // PANEL 2: BENEFITS / DOSES / CUSTOMER CARE / DISCLAIMER  (u: 0.195 -> 0.365)
+  // ------------------------------------------------------------------
+  const p2X = 398;
+  const p2W = 310;
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = '#182118';
+  ctx.font = '800 18.5px Arial, sans-serif';
+  ctx.fillText('BENEFITS/USED FOR', p2X, 42);
 
-  // Bottom dark forest green Net Weight bar
-  ctx.fillStyle = '#134e2a';
-  ctx.fillRect(leftEdge, 458, frontW, 42);
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '800 22px system-ui, sans-serif';
-  ctx.fillText('Net Weight: 200 g', frontCx, 480);
+  ctx.font = '600 14.8px Arial, sans-serif';
+  const benLines = [
+    'Detoxification of your body Relieves',
+    'constipation bloating Reduce body',
+    'fat and make body fit and healthy',
+    'Boost your energy and work efficiency',
+  ];
+  let by = 70;
+  for (const ln of benLines) {
+    ctx.fillText(ln, p2X, by);
+    by += 22;
+  }
 
-  // Side panels (back-of-jar authenticity when spun 360°)
-  const drawSideInfo = (xStart, width, heading, lines) => {
-    ctx.save();
-    ctx.fillStyle = '#134e2a';
-    ctx.fillRect(xStart + 18, 36, width - 36, 40);
-    ctx.fillStyle = '#facc15';
-    ctx.font = '800 18px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(heading, xStart + width / 2, 57);
+  // Dark olive-green heading strip: RECOMMENDATION / DOSES
+  ctx.fillStyle = '#20331e';
+  ctx.fillRect(p2X, 174, 242, 26);
+  ctx.fillStyle = '#f4f6f0';
+  ctx.font = '800 15px Arial, sans-serif';
+  ctx.fillText('RECOMMENDATION / DOSES', p2X + 10, 180);
 
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#1e3525';
-    ctx.font = '600 15px system-ui, sans-serif';
-    let yy = 112;
-    for (const line of lines) {
-      ctx.fillText(line, xStart + 22, yy);
-      yy += 30;
-    }
+  ctx.fillStyle = '#1b221a';
+  ctx.font = '600 13.8px Arial, sans-serif';
+  ctx.fillText('• Take one tablespoon in warm', p2X, 214);
+  ctx.fillText('  water for 3times', p2X + 10, 236);
+  ctx.fillText('• Take half hour before meal', p2X, 262);
+  ctx.fillText('• Take direction by ayurvedic physician', p2X, 288);
 
-    // Mini certification line on side panel
-    ctx.fillStyle = '#134e2a';
-    ctx.fillRect(xStart + 18, 458, width - 36, 42);
-    ctx.fillStyle = '#e8f3ea';
-    ctx.font = '700 14px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('GMP • ISO • PURE VEG', xStart + width / 2, 480);
-    ctx.restore();
-  };
+  // Customer care
+  ctx.fillStyle = '#141a13';
+  ctx.font = '800 15.5px Arial, sans-serif';
+  ctx.fillText('Customer Care  88665 40365', p2X, 324);
 
-  drawSideInfo(0, leftEdge - 10, 'KEY BENEFITS', [
-    '• Complete Body Detox',
-    '• Supports Healthy Weight',
-    '• Boosts Slow Metabolism',
-    '• Better Digestion',
-    '• All-Day Natural Energy',
-    '• No Chemicals Added',
-    '',
-    'Pure Herbal Blend',
-    'Product of Bharat',
-  ]);
+  // Social row
+  ctx.font = '500 12px Arial, sans-serif';
+  ctx.fillText('To know more about', p2X, 354);
+  ctx.font = '800 12.5px Arial, sans-serif';
+  ctx.fillText('Follow Us on', p2X + 114, 354);
 
-  drawSideInfo(leftEdge + frontW + 10, w - (leftEdge + frontW + 10), 'QUALITY & CARE', [
-    '• FSSAI Lic: 10725997000339',
-    '• GMP & ISO Certified',
-    '• Pure Vegetarian',
-    '• No Preservatives',
-    '• No Artificial Colour',
-    '• Store in Cool, Dry Place',
-    '',
-    'Sunshine Ayurveda',
-    'Surat, Gujarat',
-  ]);
+  ctx.font = '700 16px Arial, sans-serif';
+  ctx.fillText('@sunshine_ayurveda_', p2X, 376);
+
+  // Small IG & FB black rounded square icons
+  const igX = p2X + 216;
+  const igY = 374;
+  ctx.fillStyle = '#181e18';
+  ctx.beginPath();
+  ctx.roundRect(igX, igY, 24, 24, 4);
+  ctx.fill();
+  ctx.strokeStyle = '#eceee8';
+  ctx.lineWidth = 1.8;
+  ctx.strokeRect(igX + 4.5, igY + 4.5, 15, 15);
+  ctx.beginPath();
+  ctx.arc(igX + 12, igY + 12, 3.6, 0, Math.PI * 2);
+  ctx.stroke();
+
+  const fbX = igX + 30;
+  ctx.fillStyle = '#181e18';
+  ctx.beginPath();
+  ctx.roundRect(fbX, igY, 24, 24, 4);
+  ctx.fill();
+  ctx.fillStyle = '#eceee8';
+  ctx.font = '900 18px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('f', fbX + 12.5, igY + 5);
+  ctx.textAlign = 'left';
+
+  // Disclaimer lines
+  ctx.fillStyle = '#1c201b';
+  ctx.font = '600 12.2px Arial, sans-serif';
+  const discLines = [
+    '"This product is not intended to diagnose, treat,',
+    'cure, or prevent any disease.',
+    'NOT FOR MEDICINAL USE."',
+    'If you have any lifestyle diseases, please inform',
+    'an doctor before taking this Product Pregnant',
+    'and lactating women should take this Product',
+    'only after consulting an doctor.',
+  ];
+  let dy = 414;
+  for (const ln of discLines) {
+    ctx.fillText(ln, p2X, dy);
+    dy += 17;
+  }
+  ctx.restore();
+
+  // ------------------------------------------------------------------
+  // PANEL 3: FRONT BRAND FACE  (u: 0.365 -> 0.725, center ≈ 0.545)
+  // ------------------------------------------------------------------
+  const frontLeft = 742;
+  const frontW = 736;
+  const frontCx = frontLeft + frontW / 2;
+
+  ctx.save();
+  // Top deep forest-green banner with gentle concave upward arch matching real sticker
+  ctx.beginPath();
+  ctx.moveTo(frontLeft, 18);
+  ctx.lineTo(frontLeft + frontW, 18);
+  ctx.lineTo(frontLeft + frontW, 126);
+  ctx.quadraticCurveTo(frontCx, 90, frontLeft, 126);
+  ctx.closePath();
+  ctx.fillStyle = '#1a401f';
+  ctx.fill();
+
+  // Crisp golden-amber wave line beneath green banner
+  ctx.beginPath();
+  ctx.moveTo(frontLeft, 126);
+  ctx.quadraticCurveTo(frontCx, 90, frontLeft + frontW, 126);
+  ctx.lineTo(frontLeft + frontW, 138);
+  ctx.quadraticCurveTo(frontCx, 102, frontLeft, 138);
+  ctx.closePath();
+  ctx.fillStyle = '#df9a2c';
+  ctx.fill();
+
+  // Brand name: Sunshine (crisp white serif)
+  ctx.fillStyle = '#f5f7f3';
+  ctx.font = '700 76px Georgia, "Times New Roman", serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('Sunshine', frontCx, 66);
+
+  // Main title: Ayushuddhi
+  ctx.fillStyle = '#182317';
+  ctx.font = '700 78px Arial, "Helvetica Neue", sans-serif';
+  ctx.fillText('Ayushuddhi', frontCx, 186);
+
+  // Subtitle: Detox (warm golden amber)
+  ctx.fillStyle = '#d38d2a';
+  ctx.font = '700 54px Arial, "Helvetica Neue", sans-serif';
+  ctx.fillText('Detox', frontCx, 240);
+
+  // Micro line underneath Detox
+  ctx.fillStyle = '#202b1f';
+  ctx.font = '700 17px Arial, sans-serif';
+  ctx.fillText('FLAXSEED, GREEN TEA & MULTI-HERB POWDER', frontCx, 274);
+
+  // Dark olive-green rounded pill tagline with exact quotes & period
+  const pillW = 398;
+  const pillH = 38;
+  ctx.fillStyle = '#20331e';
+  ctx.beginPath();
+  ctx.roundRect(frontCx - pillW / 2, 290, pillW, pillH, 19);
+  ctx.fill();
+  ctx.fillStyle = '#f4f6f0';
+  ctx.font = '700 23px Arial, sans-serif';
+  ctx.fillText('"Reset your body, naturally."', frontCx, 310);
+
+  // Left stacked circular badges (exact icons from real jar!)
+  const iconX = frontLeft + 168;
+  drawMortarIcon(ctx, iconX, 360, 29);
+  ctx.fillStyle = '#d38d2a';
+  ctx.font = '700 15.5px Arial, sans-serif';
+  ctx.fillText('Natural Formula', iconX, 401);
+
+  drawFlaskIcon(ctx, iconX, 439, 29);
+  ctx.fillStyle = '#d38d2a';
+  ctx.font = '700 15.5px Arial, sans-serif';
+  ctx.fillText('Chemical Free', iconX, 480);
+
+  // Right circular herbal platter medallion (real cropped artwork loaded asynchronously)
+  const medX = frontCx + 112;
+  const medY = 408;
+  const medR = 76;
+  drawHerbalMedallion(ctx, medX, medY, medR, null);
+
+  // Horizontal hairline rule above bottom feature lines
+  ctx.fillStyle = '#334032';
+  ctx.fillRect(frontLeft + 24, 496, frontW - 48, 1.5);
+
+  // Warm golden-amber feature lines with dark forest-green dots
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '700 18px Arial, sans-serif';
+  ctx.fillStyle = '#d38d2a';
+  ctx.fillText('No Added Artificial Colour    No Preservatives', frontCx, 513);
+  ctx.fillText('Natural Flavoured (Saunf)', frontCx, 533);
+
+  ctx.fillStyle = '#1b4020';
+  ctx.beginPath();
+  ctx.arc(frontCx - 202, 513, 3.2, 0, Math.PI * 2);
+  ctx.arc(frontCx + 14, 513, 3.2, 0, Math.PI * 2);
+  ctx.arc(frontCx - 114, 533, 3.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Bottom dark forest-green gently curved banner matching real jar ("200gm")
+  ctx.fillStyle = '#1a401f';
+  ctx.beginPath();
+  ctx.moveTo(frontLeft, h);
+  ctx.lineTo(frontLeft, h - 40);
+  ctx.quadraticCurveTo(frontCx, h - 22, frontLeft + frontW, h - 40);
+  ctx.lineTo(frontLeft + frontW, h);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = '#f5f7f3';
+  ctx.font = '800 26px Arial, sans-serif';
+  ctx.fillText('200gm', frontCx, h - 16);
+  ctx.restore();
+
+  // ------------------------------------------------------------------
+  // PANEL 4: MARKETED BY / MFG / FSSAI / MRP / VEG-GMP-ISO / BHARAT  (u: 0.725 -> 1.000)
+  // ------------------------------------------------------------------
+  const p4X = 1524;
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+
+  // Marketed By
+  ctx.fillStyle = '#1a2019';
+  ctx.font = '600 19px Arial, sans-serif';
+  ctx.fillText('Marketed By:', p4X, 50);
+  ctx.fillRect(p4X, 72, 114, 1.5);
+
+  ctx.font = '800 20px Arial, sans-serif';
+  ctx.fillText('SUNSHINE ENTERPRISE', p4X, 82);
+  ctx.font = '600 19px Arial, sans-serif';
+  ctx.fillText('Surat, Gujarat, India.', p4X, 110);
+  drawFssaiBadge(ctx, p4X + 102, 158, 56, 23, 'No: 20726031000148');
+
+  // Manufactured By
+  ctx.font = '600 19px Arial, sans-serif';
+  ctx.fillText('Manufactured By:', p4X, 198);
+  ctx.fillRect(p4X, 220, 146, 1.5);
+
+  ctx.font = '800 18.5px Arial, sans-serif';
+  ctx.fillText('PURENATURE WELLNESS', p4X, 230);
+  ctx.fillText('AND BEAUTY PVT LTD', p4X, 255);
+  ctx.font = '600 18px Arial, sans-serif';
+  ctx.fillText('Navsari, Gujarat, India.', p4X, 281);
+  drawFssaiBadge(ctx, p4X + 126, 330, 82, 26, 'No: 10725997000339');
+
+  // Key batch details (left column)
+  const metaRows = [
+    ['Net Weight', ':  200 gm'],
+    ['Batch No.', ':  PRN26'],
+    ['Packed On', ':  DEC-26'],
+    ['Expire On', ':  NOV-28'],
+    ['M.R.P.', ':  1499/-'],
+  ];
+  let my = 374;
+  ctx.font = '700 19px Arial, sans-serif';
+  for (const [label, val] of metaRows) {
+    ctx.fillText(label, p4X, my);
+    ctx.fillText(val, p4X + 114, my);
+    my += 27;
+  }
+
+  ctx.font = '700 13.5px Arial, sans-serif';
+  ctx.fillText('Best Before 24 months from Mfg. Date', p4X, 514);
+
+  // Right certification badges (Veg mark, GMP seal, ISO 9001:2015 circle)
+  const badgeCx = p4X + 368;
+
+  // Veg green mark
+  ctx.strokeStyle = '#15803d';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(badgeCx - 22, 344, 44, 44);
+  ctx.fillStyle = '#15803d';
+  ctx.beginPath();
+  ctx.arc(badgeCx, 366, 12, 0, Math.PI * 2);
+  ctx.fill();
+
+  // GMP scalloped dark seal
+  ctx.save();
+  ctx.translate(badgeCx, 428);
+  ctx.fillStyle = '#181c18';
+  ctx.beginPath();
+  const spikes = 16;
+  for (let i = 0; i < spikes * 2; i++) {
+    const a = (i / (spikes * 2)) * Math.PI * 2;
+    const rad = i % 2 === 0 ? 31 : 25;
+    if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+    else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#eceee8';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(0, 0, 21, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = '#f5f7f3';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '900 14px Arial, sans-serif';
+  ctx.fillText('GMP', 0, 1);
+  ctx.restore();
+
+  // ISO 9001:2015 solid black circle
+  ctx.save();
+  ctx.translate(badgeCx, 496);
+  ctx.fillStyle = '#181c18';
+  ctx.beginPath();
+  ctx.arc(0, 0, 28, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#f5f7f3';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '900 19px Arial, sans-serif';
+  ctx.fillText('ISO', 0, -4);
+  ctx.font = '700 8px Arial, sans-serif';
+  ctx.fillText('9001:2015', 0, 13);
+  ctx.restore();
+
+  // Bottom Bharat / Make in India / Swachh Bharat micro icons strip
+  ctx.fillStyle = '#1d221c';
+  ctx.font = '800 10.5px Arial, sans-serif';
+  ctx.fillText('Product of', p4X, 536);
+  ctx.font = '900 14px Arial, sans-serif';
+  ctx.fillText('BHARAT', p4X, 550);
+
+  // Stylized lion silhouette mark (Make in India)
+  ctx.fillRect(p4X + 76, 544, 34, 12);
+  ctx.beginPath();
+  ctx.arc(p4X + 112, 547, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillRect(p4X + 76, 556, 4, 8);
+  ctx.fillRect(p4X + 86, 556, 4, 8);
+  ctx.fillRect(p4X + 99, 556, 4, 8);
+  ctx.fillRect(p4X + 108, 556, 4, 8);
+
+  // Small clean city tree / bin silhouette
+  ctx.fillRect(p4X + 148, 536, 4, 24);
+  ctx.beginPath();
+  ctx.arc(p4X + 162, 540, 8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillRect(p4X + 160, 548, 4, 12);
+
+  // Swachh Bharat spectacles outline
+  ctx.strokeStyle = '#1d221c';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(p4X + 216, 550, 9, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(p4X + 244, 550, 9, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(p4X + 225, 549);
+  ctx.lineTo(p4X + 235, 549);
+  ctx.moveTo(p4X + 253, 549);
+  ctx.lineTo(p4X + 266, 542);
+  ctx.stroke();
+  ctx.restore();
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = Math.min(8, maxAnisotropy || 1);
-  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapS = THREE.ClampToEdgeWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
   tex.needsUpdate = true;
+
+  // Load the crisp real herbal platter photo cropped from the existing brand artwork
+  const herbImg = new Image();
+  herbImg.decoding = 'async';
+  herbImg.onload = () => {
+    drawHerbalMedallion(ctx, medX, medY, medR, herbImg);
+    tex.needsUpdate = true;
+    if (onImageReady) onImageReady();
+  };
+  herbImg.src = './assets/aistudio/jar_herbs_medallion.jpg';
+
   return tex;
 }
 
@@ -351,115 +772,113 @@ function createSparkTexture() {
   return tex;
 }
 
-function buildJarModel(maxAnisotropy) {
+function buildJarModel(maxAnisotropy, onTextureUpdate) {
   const jarGroup = new THREE.Group();
 
-  // Shared PBR Materials with varied roughness & metalness
+  // Authentic satin-gloss white HDPE blow-molded jar plastic
   const bodyMat = new THREE.MeshPhysicalMaterial({
-    color: 0xf4f6f8,
-    roughness: 0.34,
-    metalness: 0.04,
-    clearcoat: 0.42,
-    clearcoatRoughness: 0.28,
+    color: 0xeef0f2,
+    roughness: 0.3,
+    metalness: 0.0,
+    clearcoat: 0.45,
+    clearcoatRoughness: 0.24,
   });
 
-  const capMat = new THREE.MeshStandardMaterial({
-    color: 0xebeef2,
-    roughness: 0.56,
-    metalness: 0.02,
+  // Slightly cooler grey-white matte groove directly under the ribbed cap seam
+  const neckSeamMat = new THREE.MeshStandardMaterial({
+    color: 0xd0d4d8,
+    roughness: 0.55,
+    metalness: 0.0,
   });
 
-  const goldTrimMat = new THREE.MeshPhysicalMaterial({
-    color: 0xeab308,
-    roughness: 0.2,
-    metalness: 0.9,
-    clearcoat: 0.6,
-  });
-
-  const labelTex = createLabelTexture(maxAnisotropy);
-  const labelMat = new THREE.MeshStandardMaterial({
-    map: labelTex,
+  // Authentic semi-matte polypropylene ribbed screw cap
+  const capMat = new THREE.MeshPhysicalMaterial({
+    color: 0xf1f2ef,
     roughness: 0.46,
-    metalness: 0.04,
+    metalness: 0.0,
+    clearcoat: 0.16,
+    clearcoatRoughness: 0.4,
+  });
+
+  // Semi-gloss laminated wrap-around sticker
+  const labelTex = createLabelTexture(maxAnisotropy, onTextureUpdate);
+  const labelMat = new THREE.MeshPhysicalMaterial({
+    map: labelTex,
+    roughness: 0.34,
+    metalness: 0.0,
+    clearcoat: 0.34,
+    clearcoatRoughness: 0.25,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
   });
 
-  // 1. Contoured HDPE jar body (LatheGeometry pivoted at bottom center y=0)
+  // 1. EXACT HDPE Jar Silhouette from the 360° video:
+  //    Prominent rounded lower & upper bumper rims wider than the recessed label waist
   const profile = [
     new THREE.Vector2(0.0, 0.0),
-    new THREE.Vector2(0.56, 0.0),
-    new THREE.Vector2(0.7, 0.03),
-    new THREE.Vector2(0.76, 0.09),
-    new THREE.Vector2(0.79, 0.2),
-    new THREE.Vector2(0.77, 0.26), // lower recessed waist groove
-    new THREE.Vector2(0.785, 0.32),
-    new THREE.Vector2(0.785, 1.56), // main label cylinder
-    new THREE.Vector2(0.77, 1.63),
-    new THREE.Vector2(0.785, 1.71),
-    new THREE.Vector2(0.74, 1.82), // rounded shoulder
-    new THREE.Vector2(0.66, 1.89),
-    new THREE.Vector2(0.64, 1.98), // neck collar
+    new THREE.Vector2(0.55, 0.0),
+    new THREE.Vector2(0.68, 0.025),
+    new THREE.Vector2(0.77, 0.075),
+    new THREE.Vector2(0.845, 0.14),
+    new THREE.Vector2(0.875, 0.205), // bulging lower bumper peak
+    new THREE.Vector2(0.868, 0.265),
+    new THREE.Vector2(0.832, 0.315),
+    new THREE.Vector2(0.785, 0.365), // recessed waist start (label cylinder)
+    new THREE.Vector2(0.785, 1.655), // recessed waist end
+    new THREE.Vector2(0.832, 1.705),
+    new THREE.Vector2(0.868, 1.755),
+    new THREE.Vector2(0.878, 1.82), // bulging upper shoulder bumper peak
+    new THREE.Vector2(0.86, 1.885),
+    new THREE.Vector2(0.805, 1.945),
+    new THREE.Vector2(0.735, 1.995), // neck collar
+    new THREE.Vector2(0.712, 2.045), // recess under screw cap
+    new THREE.Vector2(0.712, 2.08),
   ];
-  const bodyGeo = new THREE.LatheGeometry(profile, 40);
+  const bodyGeo = new THREE.LatheGeometry(profile, 64);
   const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
   jarGroup.add(bodyMesh);
 
-  // 2. Wrap-around high-res product label (offset slightly so zero Z-fighting)
-  const labelGeo = new THREE.CylinderGeometry(0.791, 0.791, 1.24, 44, 1, true);
-  // Rotate so front of label faces +Z toward camera initially
-  labelGeo.rotateY(Math.PI);
+  // Subtle shadow crease ring directly under the white screw cap rim
+  const neckCreaseGeo = new THREE.CylinderGeometry(0.728, 0.728, 0.032, 56, 1, true);
+  const neckCrease = new THREE.Mesh(neckCreaseGeo, neckSeamMat);
+  neckCrease.position.y = 2.055;
+  jarGroup.add(neckCrease);
+
+  // 2. Partial wrap-around laminated sticker (307.8°) leaving bare white plastic gap at back
+  const thetaLength = Math.PI * 2 * 0.855;
+  const frontCenterU = 0.545; // Centers Panel 3 (Sunshine / Ayushuddhi Detox) on +Z camera
+  const thetaStart = -frontCenterU * thetaLength;
+  const labelGeo = new THREE.CylinderGeometry(0.7905, 0.7905, 1.19, 64, 1, true, thetaStart, thetaLength);
   const labelMesh = new THREE.Mesh(labelGeo, labelMat);
-  labelMesh.position.y = 0.94;
+  labelMesh.position.y = 1.01;
   jarGroup.add(labelMesh);
 
-  // 3. Lower subtle recessed green base accent ring
-  const baseRingGeo = new THREE.TorusGeometry(0.772, 0.012, 10, 44);
-  baseRingGeo.rotateX(Math.PI / 2);
-  const baseRingMat = new THREE.MeshStandardMaterial({
-    color: 0x134e2a,
-    roughness: 0.45,
-    metalness: 0.2,
-  });
-  const baseRing = new THREE.Mesh(baseRingGeo, baseRingMat);
-  baseRing.position.y = 0.26;
-  jarGroup.add(baseRing);
-
-  // 4. Gold seal ring between shoulder and cap
-  const neckGoldGeo = new THREE.TorusGeometry(0.688, 0.016, 12, 44);
-  neckGoldGeo.rotateX(Math.PI / 2);
-  const neckGold = new THREE.Mesh(neckGoldGeo, goldTrimMat);
-  neckGold.position.y = 1.91;
-  jarGroup.add(neckGold);
-
-  // 5. Screw-on cap core (slightly wider crown)
-  const capGeo = new THREE.CylinderGeometry(0.705, 0.72, 0.34, 40);
+  // 3. Screw-on white ribbed cap with authentic recessed flat circular top well
+  const capProfile = [
+    new THREE.Vector2(0.722, 2.062), // bottom inward lip above crease
+    new THREE.Vector2(0.766, 2.078),
+    new THREE.Vector2(0.768, 2.11),
+    new THREE.Vector2(0.762, 2.34),
+    new THREE.Vector2(0.752, 2.385), // rounded top shoulder of lid
+    new THREE.Vector2(0.715, 2.418),
+    new THREE.Vector2(0.678, 2.424), // raised outer rim crown
+    new THREE.Vector2(0.652, 2.412), // inner step down
+    new THREE.Vector2(0.635, 2.382), // recessed flat top well
+    new THREE.Vector2(0.0, 2.382),
+  ];
+  const capGeo = new THREE.LatheGeometry(capProfile, 64);
   const capMesh = new THREE.Mesh(capGeo, capMat);
-  capMesh.position.y = 2.1;
   jarGroup.add(capMesh);
 
-  // 6. Cap top bevel disk
-  const capTopGeo = new THREE.CylinderGeometry(0.65, 0.705, 0.05, 40);
-  const capTopMesh = new THREE.Mesh(capTopGeo, bodyMat);
-  capTopMesh.position.y = 2.295;
-  jarGroup.add(capTopMesh);
-
-  // 7. Recessed top medallion accent
-  const capEmblemGeo = new THREE.TorusGeometry(0.32, 0.009, 8, 36);
-  capEmblemGeo.rotateX(Math.PI / 2);
-  const capEmblem = new THREE.Mesh(capEmblemGeo, goldTrimMat);
-  capEmblem.position.y = 2.322;
-  jarGroup.add(capEmblem);
-
-  // 8. Authentic InstancedMesh grip ridges around the cap (36 crisp ribs)
-  const ribCount = 36;
-  const ribGeo = new THREE.BoxGeometry(0.024, 0.28, 0.026);
+  // 4. Fine dense vertical grip ribs all around the cap (84 crisp ridges via InstancedMesh)
+  const ribCount = 84;
+  const ribGeo = new THREE.BoxGeometry(0.011, 0.255, 0.016);
   const ribMesh = new THREE.InstancedMesh(ribGeo, capMat, ribCount);
   for (let i = 0; i < ribCount; i++) {
     const theta = (i / ribCount) * Math.PI * 2;
-    const radius = 0.713;
-    _dummy.position.set(Math.cos(theta) * radius, 2.095, Math.sin(theta) * radius);
+    const radius = 0.766;
+    _dummy.position.set(Math.cos(theta) * radius, 2.225, Math.sin(theta) * radius);
     _dummy.rotation.set(0, -theta, 0);
     _dummy.scale.set(1, 1, 1);
     _dummy.updateMatrix();
@@ -470,7 +889,7 @@ function buildJarModel(maxAnisotropy) {
   jarGroup.add(ribMesh);
 
   // Center vertically around origin inside a wrapper pivot
-  jarGroup.position.y = -1.14;
+  jarGroup.position.y = -1.21;
 
   const pivot = new THREE.Group();
   pivot.add(jarGroup);
@@ -480,17 +899,13 @@ function buildJarModel(maxAnisotropy) {
     jarGroup,
     disposables: [
       bodyGeo,
+      neckCreaseGeo,
       labelGeo,
-      baseRingGeo,
-      neckGoldGeo,
       capGeo,
-      capTopGeo,
-      capEmblemGeo,
       ribGeo,
       bodyMat,
+      neckSeamMat,
       capMat,
-      goldTrimMat,
-      baseRingMat,
       labelMat,
       labelTex,
     ],
@@ -650,32 +1065,34 @@ function initStudio3D() {
   scene.environment = envRT.texture;
   pmremGenerator.dispose();
 
-  // Balanced 3-point warm/cool studio lighting
-  const hemiLight = new THREE.HemisphereLight(0xdff8e8, 0x0a2e18, 0.98);
+  // Balanced 3-point neutral studio lighting so white HDPE jar & green label match real product colors
+  const hemiLight = new THREE.HemisphereLight(0xf8faf9, 0x1e3826, 1.05);
   scene.add(hemiLight);
 
-  const keyLight = new THREE.DirectionalLight(0xfff4d6, 2.25);
-  keyLight.position.set(3.5, 4.8, 4.2);
+  const keyLight = new THREE.DirectionalLight(0xfff9ef, 2.1);
+  keyLight.position.set(3.2, 4.4, 4.8);
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0x6ee7b7, 1.5);
-  rimLight.position.set(-3.2, 2.4, -3.5);
+  const rimLight = new THREE.DirectionalLight(0xd8f5e5, 1.2);
+  rimLight.position.set(-3.4, 2.2, -3.5);
   scene.add(rimLight);
 
-  const warmBounce = new THREE.DirectionalLight(0xfacc15, 0.55);
-  warmBounce.position.set(2.4, -1.8, -2.0);
+  const warmBounce = new THREE.DirectionalLight(0xfef3c7, 0.55);
+  warmBounce.position.set(2.4, -1.5, -2.0);
   scene.add(warmBounce);
 
   if (!isSoftwareGl && window.innerWidth >= 768) {
     RectAreaLightUniformsLib.init();
-    const softbox = new THREE.RectAreaLight(0xffffff, 2.2, 2.8, 4.2);
+    const softbox = new THREE.RectAreaLight(0xffffff, 2.0, 2.8, 4.2);
     softbox.position.set(-3.4, 1.6, 2.8);
     softbox.lookAt(0, 0, 0);
     scene.add(softbox);
   }
 
   // Hero 3D Jar Group
-  const jar = buildJarModel(renderer.capabilities.getMaxAnisotropy());
+  const jar = buildJarModel(renderer.capabilities.getMaxAnisotropy(), () => {
+    if (isSoftwareGl) scheduleFrame();
+  });
   scene.add(jar.pivot);
 
   // Subtle floating studio orbital rings (gold + soft emerald)
