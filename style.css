@@ -1699,7 +1699,7 @@ textarea {
   padding: 0;
   border-radius: 14px;
   overflow: hidden;
-  background: #ffffff;
+  background: #0d2616;
   border: 1.5px solid rgba(21, 128, 61, 0.25);
   box-shadow: 0 6px 18px rgba(19, 78, 42, 0.14);
 }
@@ -1710,6 +1710,7 @@ textarea {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center;
   border-radius: 0;
 }
 
@@ -2768,7 +2769,7 @@ body.modal-open {
 
   .hero-desktop-media {
     position: relative;
-    background: #ecffe9;
+    background: #bac4a4;
     padding: 0;
     overflow: hidden;
     display: flex;
@@ -2780,17 +2781,18 @@ body.modal-open {
     content: '';
     position: absolute;
     inset: 0 auto 0 0;
-    width: 44px;
-    background: linear-gradient(to right, rgba(19, 78, 42, 0.22), transparent);
+    width: 48px;
+    background: linear-gradient(to right, rgba(19, 78, 42, 0.32), transparent);
     pointer-events: none;
     z-index: 1;
   }
 
   .hero-desktop-media img {
     width: 100%;
-    max-height: 360px;
+    max-height: 380px;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center;
     display: block;
   }
 
@@ -2863,8 +2865,8 @@ body.modal-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ecffe9;
-  padding: 12px;
+  background: #bac4a4;
+  padding: 0;
   z-index: 4;
 }
 
@@ -2873,10 +2875,11 @@ body.modal-open {
 }
 
 .studio3d-fallback img {
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  border-radius: 12px;
+  object-position: center;
+  border-radius: 0;
 }
 
 /* Particle shine burst ring triggered on benefit change */
