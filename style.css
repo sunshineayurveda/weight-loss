@@ -2769,7 +2769,7 @@ body.modal-open {
 
   .hero-desktop-media {
     position: relative;
-    background: #bac4a4;
+    background: #ebfae7;
     padding: 0;
     overflow: hidden;
     display: flex;
@@ -2781,17 +2781,17 @@ body.modal-open {
     content: '';
     position: absolute;
     inset: 0 auto 0 0;
-    width: 48px;
-    background: linear-gradient(to right, rgba(19, 78, 42, 0.32), transparent);
+    width: 36px;
+    background: linear-gradient(to right, rgba(19, 78, 42, 0.16), transparent);
     pointer-events: none;
     z-index: 1;
   }
 
   .hero-desktop-media img {
     width: 100%;
-    max-height: 380px;
+    max-height: 390px;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
     display: block;
   }
