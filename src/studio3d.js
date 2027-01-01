@@ -263,15 +263,17 @@ function createLabelTexture(maxAnisotropy, onImageReady) {
   canvas.height = h;
   const ctx = canvas.getContext('2d');
 
-  // Authentic warm off-white matte-satin label stock
-  ctx.fillStyle = '#eceee8';
+  // Authentic warm cream-grey matte-satin label stock matching real video lighting
+  ctx.fillStyle = '#dadcd4';
   ctx.fillRect(0, 0, w, h);
 
-  // Extremely subtle paper grain vertical tone
+  // Subtle vertical cylinder paper tone & top/bottom edge darkening
   const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-  bgGrad.addColorStop(0, 'rgba(255,255,255,0.28)');
-  bgGrad.addColorStop(0.5, 'rgba(240,242,235,0.0)');
-  bgGrad.addColorStop(1, 'rgba(205,210,198,0.28)');
+  bgGrad.addColorStop(0, 'rgba(130,136,125,0.22)');
+  bgGrad.addColorStop(0.12, 'rgba(255,255,255,0.14)');
+  bgGrad.addColorStop(0.55, 'rgba(240,242,235,0.0)');
+  bgGrad.addColorStop(0.9, 'rgba(170,176,162,0.16)');
+  bgGrad.addColorStop(1, 'rgba(110,116,105,0.28)');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, w, h);
 
@@ -474,7 +476,7 @@ function createLabelTexture(maxAnisotropy, onImageReady) {
   ctx.lineTo(frontLeft + frontW, 126);
   ctx.quadraticCurveTo(frontCx, 90, frontLeft, 126);
   ctx.closePath();
-  ctx.fillStyle = '#1a401f';
+  ctx.fillStyle = '#133517';
   ctx.fill();
 
   // Crisp golden-amber wave line beneath green banner
@@ -484,7 +486,7 @@ function createLabelTexture(maxAnisotropy, onImageReady) {
   ctx.lineTo(frontLeft + frontW, 138);
   ctx.quadraticCurveTo(frontCx, 102, frontLeft, 138);
   ctx.closePath();
-  ctx.fillStyle = '#df9a2c';
+  ctx.fillStyle = '#c87e1b';
   ctx.fill();
 
   // Brand name: Sunshine (crisp white serif)
@@ -558,7 +560,7 @@ function createLabelTexture(maxAnisotropy, onImageReady) {
   ctx.fill();
 
   // Bottom dark forest-green gently curved banner matching real jar ("200gm")
-  ctx.fillStyle = '#1a401f';
+  ctx.fillStyle = '#133517';
   ctx.beginPath();
   ctx.moveTo(frontLeft, h);
   ctx.lineTo(frontLeft, h - 40);
@@ -567,7 +569,7 @@ function createLabelTexture(maxAnisotropy, onImageReady) {
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle = '#f5f7f3';
+  ctx.fillStyle = '#f2f4ef';
   ctx.font = '800 26px Arial, sans-serif';
   ctx.fillText('200gm', frontCx, h - 16);
   ctx.restore();
@@ -772,42 +774,98 @@ function createSparkTexture() {
   return tex;
 }
 
+function createJarBodyMap(maxAnisotropy) {
+  // Vertical albedo + subtle molded crease ambient occlusion for realistic blow-molded HDPE depth
+  const w = 128;
+  const h = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+
+  // Note: LatheGeometry UV v=0 is bottom (y=0), v=1 is top (neck) -> canvas y=h is bottom, y=0 is top
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0.0, '#9fa6ab');  // recessed neck shadow right under cap
+  grad.addColorStop(0.07, '#bfc5c9'); // collar curve
+  grad.addColorStop(0.14, '#d3d7da'); // upper bumper top sheen
+  grad.addColorStop(0.22, '#c8cdd1'); // upper bumper peak
+  grad.addColorStop(0.27, '#aeb5ba'); // crease just above label recess
+  grad.addColorStop(0.32, '#c5cacd'); // recessed label wall
+  grad.addColorStop(0.75, '#c2c7ca'); // recessed label wall lower
+  grad.addColorStop(0.81, '#aeb5ba'); // crease just below label recess
+  grad.addColorStop(0.87, '#c8cdd1'); // lower bumper peak
+  grad.addColorStop(0.94, '#b2b8bd'); // lower bumper curve toward base
+  grad.addColorStop(1.0, '#8f969c');  // bottom grounded contact occlusion
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle horizontal blow-mold micro texture bands
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.035)';
+  for (let y = 0; y < h; y += 6) {
+    ctx.fillRect(0, y, w, 2);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = Math.min(4, maxAnisotropy || 1);
+  tex.needsUpdate = true;
+  return tex;
+}
+
 function buildJarModel(maxAnisotropy, onTextureUpdate) {
   const jarGroup = new THREE.Group();
 
-  // Authentic satin-gloss white HDPE blow-molded jar plastic
+  const bodyShadeTex = createJarBodyMap(maxAnisotropy);
+
+  // Authentic satin-gloss off-white HDPE blow-molded jar plastic with molded crevice shading
   const bodyMat = new THREE.MeshPhysicalMaterial({
-    color: 0xeef0f2,
-    roughness: 0.3,
+    color: 0xffffff,
+    map: bodyShadeTex,
+    roughness: 0.36,
     metalness: 0.0,
-    clearcoat: 0.45,
-    clearcoatRoughness: 0.24,
+    clearcoat: 0.32,
+    clearcoatRoughness: 0.26,
+    envMapIntensity: 0.52,
   });
 
-  // Slightly cooler grey-white matte groove directly under the ribbed cap seam
+  // Realistic recessed dark-grey shadow seam directly under the ribbed cap lip
   const neckSeamMat = new THREE.MeshStandardMaterial({
-    color: 0xd0d4d8,
-    roughness: 0.55,
+    color: 0x8a9196,
+    roughness: 0.72,
     metalness: 0.0,
+    envMapIntensity: 0.25,
   });
 
-  // Authentic semi-matte polypropylene ribbed screw cap
+  // Authentic semi-matte polypropylene screw cap core (slightly darker behind ribs for real grip depth)
   const capMat = new THREE.MeshPhysicalMaterial({
-    color: 0xf1f2ef,
-    roughness: 0.46,
+    color: 0xc0c4c2,
+    roughness: 0.54,
     metalness: 0.0,
-    clearcoat: 0.16,
-    clearcoatRoughness: 0.4,
+    clearcoat: 0.08,
+    clearcoatRoughness: 0.42,
+    envMapIntensity: 0.4,
   });
 
-  // Semi-gloss laminated wrap-around sticker
+  // Cap vertical grip ribs catching subtle studio highlights
+  const ribMat = new THREE.MeshPhysicalMaterial({
+    color: 0xd0d4d1,
+    roughness: 0.44,
+    metalness: 0.0,
+    clearcoat: 0.14,
+    clearcoatRoughness: 0.34,
+    envMapIntensity: 0.52,
+  });
+
+  // Semi-gloss laminated wrap-around sticker (reduced glare so ink & herbal photo stay rich & crisp)
   const labelTex = createLabelTexture(maxAnisotropy, onTextureUpdate);
   const labelMat = new THREE.MeshPhysicalMaterial({
+    color: 0xebebeb,
     map: labelTex,
-    roughness: 0.34,
+    roughness: 0.44,
     metalness: 0.0,
-    clearcoat: 0.34,
-    clearcoatRoughness: 0.25,
+    clearcoat: 0.16,
+    clearcoatRoughness: 0.34,
+    envMapIntensity: 0.32,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
@@ -874,7 +932,7 @@ function buildJarModel(maxAnisotropy, onTextureUpdate) {
   // 4. Fine dense vertical grip ribs all around the cap (84 crisp ridges via InstancedMesh)
   const ribCount = 84;
   const ribGeo = new THREE.BoxGeometry(0.011, 0.255, 0.016);
-  const ribMesh = new THREE.InstancedMesh(ribGeo, capMat, ribCount);
+  const ribMesh = new THREE.InstancedMesh(ribGeo, ribMat, ribCount);
   for (let i = 0; i < ribCount; i++) {
     const theta = (i / ribCount) * Math.PI * 2;
     const radius = 0.766;
@@ -904,8 +962,10 @@ function buildJarModel(maxAnisotropy, onTextureUpdate) {
       capGeo,
       ribGeo,
       bodyMat,
+      bodyShadeTex,
       neckSeamMat,
       capMat,
+      ribMat,
       labelMat,
       labelTex,
     ],
@@ -1038,7 +1098,7 @@ function initStudio3D() {
 
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 0.86;
   renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.35));
   renderer.setSize(width, height);
   renderer.shadowMap.enabled = false;
@@ -1057,34 +1117,35 @@ function initStudio3D() {
   renderer.domElement.addEventListener('webglcontextlost', handleContextLost, false);
   renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored, false);
 
-  // Studio IBL via RoomEnvironment (zero external assets, immediately disposed after bake)
+  // Studio IBL via RoomEnvironment (balanced low intensity so curves keep natural shadows)
   const pmremGenerator = new THREE.PMREMGenerator(renderer);
   const roomEnv = new RoomEnvironment();
   const envRT = pmremGenerator.fromScene(roomEnv, 0.04);
   roomEnv.dispose();
   scene.environment = envRT.texture;
+  scene.environmentIntensity = 0.42;
   pmremGenerator.dispose();
 
-  // Balanced 3-point neutral studio lighting so white HDPE jar & green label match real product colors
-  const hemiLight = new THREE.HemisphereLight(0xf8faf9, 0x1e3826, 1.05);
+  // Sculptural 3-point studio product-photography rig (prevents blown-out flat white plastic)
+  const hemiLight = new THREE.HemisphereLight(0xdce2e0, 0x16291c, 0.46);
   scene.add(hemiLight);
 
-  const keyLight = new THREE.DirectionalLight(0xfff9ef, 2.1);
-  keyLight.position.set(3.2, 4.4, 4.8);
+  const keyLight = new THREE.DirectionalLight(0xfff4e0, 1.65);
+  keyLight.position.set(4.2, 3.8, 3.1);
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0xd8f5e5, 1.2);
-  rimLight.position.set(-3.4, 2.2, -3.5);
+  const rimLight = new THREE.DirectionalLight(0xbdecd3, 0.72);
+  rimLight.position.set(-4.0, 2.0, -3.2);
   scene.add(rimLight);
 
-  const warmBounce = new THREE.DirectionalLight(0xfef3c7, 0.55);
-  warmBounce.position.set(2.4, -1.5, -2.0);
+  const warmBounce = new THREE.DirectionalLight(0xfde68a, 0.28);
+  warmBounce.position.set(2.4, -1.6, -2.0);
   scene.add(warmBounce);
 
   if (!isSoftwareGl && window.innerWidth >= 768) {
     RectAreaLightUniformsLib.init();
-    const softbox = new THREE.RectAreaLight(0xffffff, 2.0, 2.8, 4.2);
-    softbox.position.set(-3.4, 1.6, 2.8);
+    const softbox = new THREE.RectAreaLight(0xf4f7f5, 0.85, 2.6, 4.0);
+    softbox.position.set(-3.6, 1.4, 2.6);
     softbox.lookAt(0, 0, 0);
     scene.add(softbox);
   }
